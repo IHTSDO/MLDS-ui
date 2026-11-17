@@ -1,154 +1,513 @@
+
 <div class="panel panel-default">
-    <div class="panel-body application-review">
-      <div class="table-responsive">
-        <table class="table table-condensed table-striped" aria-label="audits-embed">
-          <thead>
-            <tr>
-              <th (click)="toggleSort('timestamp')">{{ 'audits.table.header.date' | translate  }}</th>
-              <th (click)="toggleSort('principal')">{{ 'audits.table.header.principal' | translate  }}</th>
-              <th (click)="toggleSort('type')">{{ 'audits.table.header.status' | translate }}</th>
-              <th (click)="toggleSort('data.message')">{{ 'audits.table.header.data'| translate }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let audit of sortedAudits">
-              <td><span>{{ audit.timestamp | date: 'yyyy-MM-dd HH:mm:ss' }}</span></td>
-              <td><span>{{ audit.principal }}</span></td>
-              <td>
-                {{ 'audits.type.' + audit.type | translate }}
-                <span *ngIf="audit.type === 'AFFILIATE_DELETED'" class="text-danger">
+
+  <div class="panel-body application-review">
+
+    <div class="table-responsive">
+
+      <table class="table table-condensed table-striped"
+             aria-label="audits-embed">
+
+        <thead>
+          <tr>
+            <th (click)="toggleSort('timestamp')">
+              {{ 'audits.table.header.date' | translate }}
+            </th>
+
+            <th (click)="toggleSort('principal')">
+              {{ 'audits.table.header.principal' | translate }}
+            </th>
+
+            <th (click)="toggleSort('type')">
+              {{ 'audits.table.header.status' | translate }}
+            </th>
+
+            <th (click)="toggleSort('data.message')">
+              {{ 'audits.table.header.data' | translate }}
+            </th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let audit of sortedAudits">
+
+            <td>
+              <span>
+                {{ audit.timestamp | date: 'yyyy-MM-dd HH:mm:ss' }}
+              </span>
+            </td>
+
+            <td>
+              <span>{{ audit.principal }}</span>
+            </td>
+
+            <!-- Audit Event Type -->
+            <td>
+
+              {{ 'audits.type.' + audit.type | translate }}
+
+              <span *ngIf="audit.type === 'AFFILIATE_DELETED'"
+                    class="text-danger">
+                <span class="glyphicon glyphicon-remove"></span>
+              </span>
+
+            </td>
+
+            <!-- Audit Extra Data -->
+            <td>
+
+              <span *ngIf="audit.data?.message">
+                {{ audit.data?.message }}
+              </span>
+
+              <span *ngIf="audit.data?.remoteAddress">
+                {{ 'audits.table.data.remoteAddress' | translate }}
+                {{ audit.data?.remoteAddress }}
+              </span>
+
+              <!-- Affiliate Details -->
+              <span *ngIf="audit.data?.['affiliate.creator']">
+                <i class="fa fa-users"></i>
+                <b>Affiliate:</b>
+                {{ audit.data?.['affiliate.creator'] }}
+              </span>
+
+              <span *ngIf="audit.data?.['affiliate.affiliateId']">
+                <b>No:</b>
+                {{ audit.data?.['affiliate.affiliateId'] }}
+              </span>
+
+              <span *ngIf="audit.data?.['affiliate.homeMember']">
+                <b>Member:</b>
+                {{ 'global.member.' + audit.data?.['affiliate.homeMember'] | translate }}
+              </span>
+
+              <span *ngIf="audit.data?.['affiliate.standingState']">
+                <b>Standing:</b>
+
+                <span *ngIf="audit.data?.['affiliate.standingState'] === 'REJECTED'"
+                      class="text-danger">
                   <span class="glyphicon glyphicon-remove"></span>
                 </span>
-              </td>
-              <td>
-                <span *ngIf="audit.data?.message">{{ audit.data?.message }} </span>
-                <span *ngIf="audit.data?.remoteAddress">{{ 'audits.table.data.remoteAddress' | translate  }} {{ audit.data?.remoteAddress }} </span>
-  
-                <span *ngIf="audit.data?.['affiliate.creator']"><i class="fa fa-users"></i> <b> Affiliate:</b> {{ audit.data?.['affiliate.creator'] }} </span>
-                <span *ngIf="audit.data?.['affiliate.affiliateId']"><b>No:</b> {{ audit.data?.['affiliate.affiliateId'] }} </span>
-                <span *ngIf="audit.data?.['affiliate.homeMember']"><b>Member:</b> {{ 'global.member.' + audit.data?.['affiliate.homeMember'] | translate }} </span>
-                <span *ngIf="audit.data?.['affiliate.standingState']"><b>Standing:</b>
-                  <span *ngIf="audit.data?.['affiliate.standingState'] === 'REJECTED'" class="text-danger"><span class="glyphicon glyphicon-remove"></span> </span>
-                  <span *ngIf="audit.data?.['affiliate.standingState'] === 'DEREGISTERED'" class="text-danger"><span class="glyphicon glyphicon-remove"></span> </span>
-                  {{ 'affiliate.standingState.' + audit.data?.['affiliate.standingState'] | translate}}
+
+                <span *ngIf="audit.data?.['affiliate.standingState'] === 'DEREGISTERED'"
+                      class="text-danger">
+                  <span class="glyphicon glyphicon-remove"></span>
                 </span>
-                <span *ngIf="audit.data?.['affiliate.notesInternal']"><b>Staff Notes:</b> {{ audit.data?.['affiliate.notesInternal'] }} </span>
-  
-                <span *ngIf="audit.data?.['releasePackage.name']"><i class="fa fa-cube"></i> <b> Release Package Name:</b> {{ audit.data?.['releasePackage.name'] }} </span>
-                <span *ngIf="audit.data?.['releaseVersion.name']"><b>Release Version Name:</b> {{ audit.data?.['releaseVersion.name'] }} </span>
-                <span *ngIf="audit.data?.['releaseFile.label']"><b>Release File Label:</b> {{ audit.data?.['releaseFile.label'] }} </span>
-                <span *ngIf="audit.data?.['download.statusCode']"><b>Http:</b> {{ audit.data?.['download.statusCode'] }} </span>
-  
-                <span *ngIf="audit.data?.['application.name']"><i class="fa fa-tasks"></i> <b> Application:</b> {{ audit.data?.['application.name'] }} </span>
-                <span *ngIf="audit.data?.['application.applicationId']"><b>No:</b> {{ audit.data?.['application.applicationId'] }} </span>
-                <span *ngIf="audit.data?.['application.type']"><b>Type:</b> {{ 'application.applicationType.' + audit.data?.['application.type'] | translate}} </span>
-                <span *ngIf="audit.data?.['application.member']"><b>Member:</b> {{ 'global.member.' + audit.data?.['application.member'] | translate}} </span>
-                <span *ngIf="audit.data?.['application.approvalState']"><b>Application State:</b>
-                  <span *ngIf="audit.data?.['application.approvalState'] === 'APPROVED'" class="text-success"><span class="glyphicon glyphicon-ok"></span> </span>
-                  <span *ngIf="audit.data?.['application.approvalState'] === 'REJECTED'" class="text-danger"><span class="glyphicon glyphicon-remove"></span> </span>
-                  {{ 'approval.state.' + audit.data?.['application.approvalState'] | translate}}
+
+                {{ 'affiliate.standingState.' + audit.data?.['affiliate.standingState'] | translate }}
+              </span>
+
+              <span *ngIf="audit.data?.['affiliate.notesInternal']">
+                <b>Staff Notes:</b>
+                {{ audit.data?.['affiliate.notesInternal'] }}
+              </span>
+
+              <!-- Release Package Details -->
+              <span *ngIf="audit.data?.['releasePackage.name']">
+                <i class="fa fa-cube"></i>
+                <b> Release Package Name:</b>
+                {{ audit.data?.['releasePackage.name'] }}
+              </span>
+
+              <span *ngIf="audit.data?.['releaseVersion.name']">
+                <b>Release Version Name:</b>
+                {{ audit.data?.['releaseVersion.name'] }}
+              </span>
+
+              <span *ngIf="audit.data?.['releaseFile.label']">
+                <b>Release File Label:</b>
+                {{ audit.data?.['releaseFile.label'] }}
+              </span>
+
+              <span *ngIf="audit.data?.['download.statusCode']">
+                <b>Http:</b>
+                {{ audit.data?.['download.statusCode'] }}
+              </span>
+
+              <!-- NEW: Email Notification Details -->
+              <div *ngIf="audit.type === 'RELEASE_VERSION_NOTIFICATION'"
+                   class="notification-audit-details">
+
+                <div class="notification-audit-stats">
+
+                  <span *ngIf="audit.data?.['notification.totalRecipients'] != null">
+                    <b>Total Recipients:</b>
+                    {{ audit.data?.['notification.totalRecipients'] }}
+                  </span>
+
+                  <span *ngIf="audit.data?.['notification.sentCount'] != null"
+                        class="text-success">
+                    <b>Emails Sent:</b>
+                    {{ audit.data?.['notification.sentCount'] }}
+                  </span>
+
+                  <span *ngIf="audit.data?.['notification.failedCount'] != null"
+                        [ngClass]="{
+                          'text-success': audit.data?.['notification.failedCount'] === '0',
+                          'text-danger': audit.data?.['notification.failedCount'] !== '0'
+                        }">
+                    <b>Failed:</b>
+                    {{ audit.data?.['notification.failedCount'] }}
+                  </span>
+
+                </div>
+
+                <div *ngIf="audit.data?.['notification.status']">
+
+                  <b>Notification Status:</b>
+
+                  <span
+                    [ngClass]="{
+                      'text-success': audit.data?.['notification.status'] === 'SUCCESS',
+                      'text-warning': audit.data?.['notification.status'] === 'PARTIAL_SUCCESS',
+                      'text-danger': audit.data?.['notification.status'] === 'FAILED',
+                      'text-info':
+                        audit.data?.['notification.status'] === 'NO_RECIPIENTS' ||
+                        audit.data?.['notification.status'] === 'ALREADY_NOTIFIED'
+                    }">
+
+                    {{ audit.data?.['notification.status'] }}
+
+                  </span>
+
+                </div>
+
+              </div>
+
+              <!-- Application Details -->
+              <span *ngIf="audit.data?.['application.name']">
+                <i class="fa fa-tasks"></i>
+                <b>Application:</b>
+                {{ audit.data?.['application.name'] }}
+              </span>
+
+              <span *ngIf="audit.data?.['application.applicationId']">
+                <b>No:</b>
+                {{ audit.data?.['application.applicationId'] }}
+              </span>
+
+              <span *ngIf="audit.data?.['application.type']">
+                <b>Type:</b>
+                {{ 'application.applicationType.' + audit.data?.['application.type'] | translate }}
+              </span>
+
+              <span *ngIf="audit.data?.['application.member']">
+                <b>Member:</b>
+                {{ 'global.member.' + audit.data?.['application.member'] | translate }}
+              </span>
+
+              <span *ngIf="audit.data?.['application.approvalState']">
+                <b>Application State:</b>
+
+                <span *ngIf="audit.data?.['application.approvalState'] === 'APPROVED'"
+                      class="text-success">
+                  <span class="glyphicon glyphicon-ok"></span>
                 </span>
-  
-                <span *ngIf="audit.data?.['import.success'] === 'true'" class="text-success"><i class="fa-solid fa-check"></i> Successful Import </span>
-                <span *ngIf="audit.data?.['import.success'] === 'false'" class="text-danger"><i class="fa-solid fa-xmark"></i> Failed Import </span>
-                <span *ngIf="audit.data?.['import.source']"><b>Source Member:</b> {{ audit.data?.['import.source'] }} </span>
-                <span *ngIf="audit.data?.['import.affiliates'] && audit.data?.['import.affiliates'] !== '-1'"><b>Affiliates:</b> {{ audit.data?.['import.affiliates'] }} </span>
-                <span *ngIf="audit.data?.['import.errors'] && audit.data['import.errors'] !== '0'"><b>Errors:</b> {{ audit.data?.['import.errors'] }} </span>
-  
-                <span *ngIf="audit.data?.['usage.type']"><i class="fa fa-file-text"></i> <b> Usage:</b> {{ 'affiliate.type.' + audit.data?.['usage.type'] | translate}} </span>
-                <span *ngIf="audit.data?.['usage.commercialUsageId']"><b>No:</b> {{ audit.data?.['usage.commercialUsageId'] }} </span>
-                <span *ngIf="audit.data?.['usage.period.start'] || audit.data?.['usage.period.end']"><b>Period:</b> {{ audit.data?.['usage.period.start'] }} &ndash; {{ audit.data?.['usage.period.end'] }} </span>
-                <span *ngIf="audit.data?.['usage.state']"><b>State:</b>
-                  <span *ngIf="audit.data?.['usage.state'] === 'PAID'" class="text-success"><span class="glyphicon glyphicon-ok"></span> </span>
-                  {{ 'usageReport.state.' + audit.data?.['usage.state'] | translate }}
+
+                <span *ngIf="audit.data?.['application.approvalState'] === 'REJECTED'"
+                      class="text-danger">
+                  <span class="glyphicon glyphicon-remove"></span>
                 </span>
-  
-                <span *ngIf="audit.data?.['announcement.title']"><i class="fa fa-send"></i> <b> Announcement:</b> {{ audit.data?.['announcement.title'] }} </span>
-                <span *ngIf="audit.data?.['announcement.member'] && !audit.data['announcement.allAffiliates']"><b>Affiliates:</b> {{ 'global.member.' + audit.data?.['announcement.member'] | translate }} </span>
-                <span *ngIf="audit.data?.['announcement.allAffiliates']"><b>All Affiliates</b> </span>
-  
-                <span *ngIf="audit.data?.['affiliate.affiliateDetails.type'] || audit.data?.['affiliate.affiliateDetails.otherText']">
-                  <b>Affiliate Type:</b> {{ 'affiliate.type.' + audit.data?.['affiliate.affiliateDetails.type'] | translate }} {{ audit.data?.['affiliate.affiliateDetails.otherText'] }}
-                  <s>{{ 'affiliate.type.' + audit.data?.['originial.affiliate.affiliateDetails.type'] | translate }} {{ audit.data?.['originial.affiliate.affiliateDetails.otherText'] }}</s>
+
+                {{ 'approval.state.' + audit.data?.['application.approvalState'] | translate }}
+              </span>
+
+              <!-- Import Details -->
+              <span *ngIf="audit.data?.['import.success'] === 'true'"
+                    class="text-success">
+                <i class="fa-solid fa-check"></i>
+                Successful Import
+              </span>
+
+              <span *ngIf="audit.data?.['import.success'] === 'false'"
+                    class="text-danger">
+                <i class="fa-solid fa-xmark"></i>
+                Failed Import
+              </span>
+
+              <span *ngIf="audit.data?.['import.source']">
+                <b>Source Member:</b>
+                {{ audit.data?.['import.source'] }}
+              </span>
+
+              <span *ngIf="audit.data?.['import.affiliates'] && audit.data?.['import.affiliates'] !== '-1'">
+                <b>Affiliates:</b>
+                {{ audit.data?.['import.affiliates'] }}
+              </span>
+
+              <span *ngIf="audit.data?.['import.errors'] && audit.data?.['import.errors'] !== '0'">
+                <b>Errors:</b>
+                {{ audit.data?.['import.errors'] }}
+              </span>
+
+              <!-- Usage Details -->
+              <span *ngIf="audit.data?.['usage.type']">
+                <i class="fa fa-file-text"></i>
+                <b>Usage:</b>
+                {{ 'affiliate.type.' + audit.data?.['usage.type'] | translate }}
+              </span>
+
+              <span *ngIf="audit.data?.['usage.commercialUsageId']">
+                <b>No:</b>
+                {{ audit.data?.['usage.commercialUsageId'] }}
+              </span>
+
+              <span *ngIf="audit.data?.['usage.period.start'] || audit.data?.['usage.period.end']">
+                <b>Period:</b>
+                {{ audit.data?.['usage.period.start'] }}
+                &ndash;
+                {{ audit.data?.['usage.period.end'] }}
+              </span>
+
+              <span *ngIf="audit.data?.['usage.state']">
+                <b>State:</b>
+
+                <span *ngIf="audit.data?.['usage.state'] === 'PAID'"
+                      class="text-success">
+                  <span class="glyphicon glyphicon-ok"></span>
                 </span>
-  
-                <span *ngIf="audit.data?.['affiliate.affiliateDetails.subType']">
-                  <b>Sub-type:</b> {{ 'affiliate.subType.' + audit.data?.['affiliate.affiliateDetails.subType'] | translate }}
-                  <s> {{ 'affiliate.subType.' + audit.data?.['original.affiliate.affiliateDetails.subType'] | translate}} </s>
+
+                {{ 'usageReport.state.' + audit.data?.['usage.state'] | translate }}
+              </span>
+
+              <!-- Announcement Details -->
+              <span *ngIf="audit.data?.['announcement.title']">
+                <i class="fa fa-send"></i>
+                <b>Announcement:</b>
+                {{ audit.data?.['announcement.title'] }}
+              </span>
+
+              <span *ngIf="audit.data?.['announcement.member'] && !audit.data['announcement.allAffiliates']">
+                <b>Affiliates:</b>
+                {{ 'global.member.' + audit.data?.['announcement.member'] | translate }}
+              </span>
+
+              <span *ngIf="audit.data?.['announcement.allAffiliates']">
+                <b>All Affiliates</b>
+              </span>
+
+              <!-- Affiliate Type -->
+              <span *ngIf="audit.data?.['affiliate.affiliateDetails.type'] || audit.data?.['affiliate.affiliateDetails.otherText']">
+
+                <b>Affiliate Type:</b>
+
+                {{ 'affiliate.type.' + audit.data?.['affiliate.affiliateDetails.type'] | translate }}
+                {{ audit.data?.['affiliate.affiliateDetails.otherText'] }}
+
+                <s>
+                  {{ 'affiliate.type.' + audit.data?.['originial.affiliate.affiliateDetails.type'] | translate }}
+                  {{ audit.data?.['originial.affiliate.affiliateDetails.otherText'] }}
+                </s>
+
+              </span>
+
+              <!-- Affiliate Sub-type -->
+              <span *ngIf="audit.data?.['affiliate.affiliateDetails.subType']">
+
+                <b>Sub-type:</b>
+
+                {{ 'affiliate.subType.' + audit.data?.['affiliate.affiliateDetails.subType'] | translate }}
+
+                <s>
+                  {{ 'affiliate.subType.' + audit.data?.['original.affiliate.affiliateDetails.subType'] | translate }}
+                </s>
+
+              </span>
+
+              <!-- Agreement Type -->
+              <span *ngIf="audit.data?.['affiliate.affiliateDetails.agreementType']">
+
+                <b>Agreement Type:</b>
+
+                {{ 'affiliate.agreementType.' + audit.data?.['affiliate.affiliateDetails.agreementType'] | translate }}
+
+                <s>
+                  {{ 'affiliate.agreementType.' + audit.data?.['original.affiliate.affiliateDetails.agreementType'] | translate }}
+                </s>
+
+              </span>
+
+              <!-- Organization Type -->
+              <span *ngIf="audit.data?.['affiliate.affiliateDetails.organizationType'] || audit.data?.['affiliate.affiliateDetails.organizationTypeOther']">
+
+                <b>Organization Type:</b>
+
+                {{ 'affiliate.organizationType.' + audit.data?.['affiliate.affiliateDetails.organizationType'] | translate }}
+                {{ audit.data?.['affiliate.affiliateDetails.organizationTypeOther'] }}
+
+                <s>
+                  {{ 'affiliate.organizationType.' + audit.data?.['original.affiliate.affiliateDetails.organizationType'] | translate }}
+                  {{ audit.data?.['original.affiliate.affiliateDetails.organizationTypeOther'] }}
+                </s>
+
+              </span>
+
+              <!-- Organization Name -->
+              <span *ngIf="audit.data?.['affiliate.affiliateDetails.organizationName']">
+
+                <b>Organization Name:</b>
+
+                {{ audit.data?.['affiliate.affiliateDetails.organizationName'] }}
+
+                <s>
+                  {{ audit.data?.['original.affiliate.affiliateDetails.organizationName'] }}
+                </s>
+
+              </span>
+
+              <!-- First Name -->
+              <span *ngIf="audit.data?.['affiliate.affiliateDetails.firstName']">
+
+                <b>First Name:</b>
+
+                {{ audit.data?.['affiliate.affiliateDetails.firstName'] }}
+
+                <s>
+                  {{ audit.data?.['original.affiliate.affiliateDetails.firstName'] }}
+                </s>
+
+              </span>
+
+              <!-- Last Name -->
+              <span *ngIf="audit.data?.['affiliate.affiliateDetails.lastName']">
+
+                <b>Last Name:</b>
+
+                {{ audit.data?.['affiliate.affiliateDetails.lastName'] }}
+
+                <s>
+                  {{ audit.data?.['original.affiliate.affiliateDetails.lastName'] }}
+                </s>
+
+              </span>
+
+              <!-- Email -->
+              <span *ngIf="audit.data?.['affiliate.affiliateDetails.email']">
+
+                <b>Email:</b>
+
+                {{ audit.data?.['affiliate.affiliateDetails.email'] }}
+
+                <s>
+                  {{ audit.data?.['original.affiliate.affiliateDetails.email'] }}
+                </s>
+
+              </span>
+
+              <span *ngIf="audit.data?.['affiliate.affiliateDetails.alternateEmail']">
+
+                <b>Alternative Email:</b>
+
+                {{ audit.data?.['affiliate.affiliateDetails.alternateEmail'] }}
+
+                <s>
+                  {{ audit.data?.['original.affiliate.affiliateDetails.alternateEmail'] }}
+                </s>
+
+              </span>
+
+              <span *ngIf="audit.data?.['affiliate.affiliateDetails.thirdEmail']">
+
+                <b>Third Email:</b>
+
+                {{ audit.data?.['affiliate.affiliateDetails.thirdEmail'] }}
+
+                <s>
+                  {{ audit.data?.['original.affiliate.affiliateDetails.thirdEmail'] }}
+                </s>
+
+              </span>
+
+              <!-- Landline -->
+              <span *ngIf="audit.data?.['affiliate.affiliateDetails.landlineNumber'] || audit.data?.['affiliate.affiliateDetails.landlineExtension']">
+
+                <b>Landline:</b>
+
+                {{ audit.data?.['affiliate.affiliateDetails.landlineNumber'] }}
+
+                <span *ngIf="audit.data?.['affiliate.affiliateDetails.landlineExtension']">
+                  ext: {{ audit.data?.['affiliate.affiliateDetails.landlineExtension'] }}
                 </span>
-  
-                <span *ngIf="audit.data?.['affiliate.affiliateDetails.agreementType']">
-                  <b>Agreement Type:</b>
-                  {{ 'affiliate.agreementType.' + audit.data?.['affiliate.affiliateDetails.agreementType'] | translate}}
-                  <s> {{ 'affiliate.agreementType.' + audit.data?.['original.affiliate.affiliateDetails.agreementType'] | translate }} </s>
+
+                <s>
+                  {{ audit.data?.['original.affiliate.affiliateDetails.landlineNumber'] }}
+
+                  <span *ngIf="audit.data?.['original.affiliate.affiliateDetails.landlineExtension']">
+                    ext: {{ audit.data?.['original.affiliate.affiliateDetails.landlineExtension'] }}
+                  </span>
+                </s>
+
+              </span>
+
+              <!-- Mobile -->
+              <span *ngIf="audit.data?.['affiliate.affiliateDetails.mobileNumber']">
+
+                <b>Mobile:</b>
+
+                {{ audit.data?.['affiliate.affiliateDetails.mobileNumber'] }}
+
+                <s>
+                  {{ audit.data?.['original.affiliate.affiliateDetails.mobileNumber'] }}
+                </s>
+
+              </span>
+
+              <!-- Address -->
+              <span *ngIf="audit.data?.['affiliate.affiliateDetails.address.street'] || audit.data?.['affiliate.affiliateDetails.address.city'] || audit.data?.['affiliate.affiliateDetails.address.post']">
+
+                <b>Address:</b>
+
+                {{ audit.data?.['affiliate.affiliateDetails.address.street'] }},
+                {{ audit.data?.['affiliate.affiliateDetails.address.city'] }},
+                {{ audit.data?.['affiliate.affiliateDetails.address.post'] }}
+
+                <s>
+                  {{ audit.data?.['original.affiliate.affiliateDetails.address.street'] }},
+                  {{ audit.data?.['original.affiliate.affiliateDetails.address.city'] }},
+                  {{ audit.data?.['original.affiliate.affiliateDetails.address.post'] }}
+                </s>
+
+              </span>
+
+              <!-- Billing Address -->
+              <span *ngIf="audit.data?.['affiliate.affiliateDetails.billingAddress.street'] || audit.data?.['affiliate.affiliateDetails.billingAddress.city'] || audit.data?.['affiliate.affiliateDetails.billingAddress.post'] || audit.data?.['affiliate.affiliateDetails.billingAddress.country']">
+
+                <b>Billing:</b>
+
+                {{ audit.data?.['affiliate.affiliateDetails.billingAddress.street'] }},
+                {{ audit.data?.['affiliate.affiliateDetails.billingAddress.city'] }},
+                {{ audit.data?.['affiliate.affiliateDetails.billingAddress.post'] }}
+
+                <span *ngIf="audit.data?.['affiliate.affiliateDetails.billingAddress.country']">
+                  ,
+                  {{ 'global.country.' + audit.data?.['affiliate.affiliateDetails.billingAddress.country'] | translate }}
                 </span>
-  
-                <span *ngIf="audit.data?.['affiliate.affiliateDetails.organizationType'] || audit.data?.['affiliate.affiliateDetails.organizationTypeOther']">
-                  <b>Organization Type:</b>
-                  {{ 'affiliate.organizationType.' + audit.data?.['affiliate.affiliateDetails.organizationType'] | translate}} {{ audit.data?.['affiliate.affiliateDetails.organizationTypeOther'] }}
-                  <s> {{ 'affiliate.organizationType.' + audit.data?.['original.affiliate.affiliateDetails.organizationType'] | translate }} {{ audit.data?.['original.affiliate.affiliateDetails.organizationTypeOther'] }}</s>
-                </span>
-  
-                <span *ngIf="audit.data?.['affiliate.affiliateDetails.organizationName']">
-                  <b>Organization Name:</b>
-                  {{ audit.data?.['affiliate.affiliateDetails.organizationName'] }}
-                  <s> {{ audit.data?.['original.affiliate.affiliateDetails.organizationName'] }} </s>
-                </span>
-  
-                <span *ngIf="audit.data?.['affiliate.affiliateDetails.firstName']">
-                  <b>First Name:</b>
-                  {{ audit.data?.['affiliate.affiliateDetails.firstName'] }}
-                  <s> {{ audit.data?.['original.affiliate.affiliateDetails.firstName'] }} </s>
-                </span>
-                <span *ngIf="audit.data?.['affiliate.affiliateDetails.lastName']">
-                  <b>Last Name:</b>
-                  {{ audit.data?.['affiliate.affiliateDetails.lastName'] }}
-                  <s> {{ audit.data?.['original.affiliate.affiliateDetails.lastName'] }} </s>
-                </span>
-  
-                <span *ngIf="audit.data?.['affiliate.affiliateDetails.email']">
-                  <b>Email:</b>
-                  {{ audit.data?.['affiliate.affiliateDetails.email'] }}
-                  <s> {{ audit.data?.['original.affiliate.affiliateDetails.email'] }} </s>
-                </span>
-                <span *ngIf="audit.data?.['affiliate.affiliateDetails.alternateEmail']">
-                  <b>Alternative Email:</b>
-                  {{ audit.data?.['affiliate.affiliateDetails.alternateEmail'] }}
-                  <s> {{ audit.data?.['original.affiliate.affiliateDetails.alternateEmail'] }} </s>
-                </span>
-                <span *ngIf="audit.data?.['affiliate.affiliateDetails.thirdEmail']">
-                  <b>Third Email:</b>
-                  {{ audit.data?.['affiliate.affiliateDetails.thirdEmail'] }}
-                  <s> {{ audit.data?.['original.affiliate.affiliateDetails.thirdEmail'] }} </s>
-                </span>
-  
-                <span *ngIf="audit.data?.['affiliate.affiliateDetails.landlineNumber'] || audit.data?.['affiliate.affiliateDetails.landlineExtension']">
-                  <b>Landline:</b>
-                  {{ audit.data?.['affiliate.affiliateDetails.landlineNumber'] }} <span *ngIf="audit.data?.['affiliate.affiliateDetails.landlineExtension']">ext: {{ audit.data?.['affiliate.affiliateDetails.landlineExtension'] }}</span>
-                  <s> {{ audit.data?.['original.affiliate.affiliateDetails.landlineNumber'] }} <span *ngIf="audit.data?.['original.affiliate.affiliateDetails.landlineExtension']">ext: {{ audit.data?.['original.affiliate.affiliateDetails.landlineExtension'] }}</span> </s>
-                </span>
-                <span *ngIf="audit.data?.['affiliate.affiliateDetails.mobileNumber']">
-                  <b>Mobile:</b>
-                  {{ audit.data?.['affiliate.affiliateDetails.mobileNumber'] }}
-                  <s> {{ audit.data?.['original.affiliate.affiliateDetails.mobileNumber'] }} </s>
-                </span>
-  
-                <span *ngIf="audit.data?.['affiliate.affiliateDetails.address.street'] || audit.data?.['affiliate.affiliateDetails.address.city'] || audit.data?.['affiliate.affiliateDetails.address.post']">
-                  <b>Address:</b>
-                  {{ audit.data?.['affiliate.affiliateDetails.address.street'] }}, {{ audit.data?.['affiliate.affiliateDetails.address.city'] }}, {{ audit.data?.['affiliate.affiliateDetails.address.post'] }}
-                  <s> {{ audit.data?.['original.affiliate.affiliateDetails.address.street'] }}, {{ audit.data?.['original.affiliate.affiliateDetails.address.city'] }}, {{ audit.data?.['original.affiliate.affiliateDetails.address.post'] }} </s>
-                </span>
-                <span *ngIf="audit.data?.['affiliate.affiliateDetails.billingAddress.street'] || audit.data?.['affiliate.affiliateDetails.billingAddress.city'] || audit.data?.['affiliate.affiliateDetails.billingAddress.post'] || audit.data?.['affiliate.affiliateDetails.billingAddress.country']">
-                  <b>Billing:</b>
-                  {{ audit.data?.['affiliate.affiliateDetails.billingAddress.street'] }}, {{ audit.data?.['affiliate.affiliateDetails.billingAddress.city'] }}, {{ audit.data?.['affiliate.affiliateDetails.billingAddress.post'] }}
-                  <span *ngIf="audit.data?.['affiliate.affiliateDetails.billingAddress.country']">, {{ 'global.country.' + audit.data?.['affiliate.affiliateDetails.billingAddress.country'] | translate}}</span>
-                  <s> {{ audit.data?.['original.affiliate.affiliateDetails.billingAddress.street'] }}, {{ audit.data?.['original.affiliate.affiliateDetails.billingAddress.city'] }}, {{ audit.data?.['original.affiliate.affiliateDetails.billingAddress.post'] }}<span *ngIf="audit.data?.['original.affiliate.affiliateDetails.billingAddress.country']">, {{ 'global.country.' + audit.data?.['original.affiliate.affiliateDetails.billingAddress.country'] | translate}}</span> </s>
-                </span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+
+                <s>
+                  {{ audit.data?.['original.affiliate.affiliateDetails.billingAddress.street'] }},
+                  {{ audit.data?.['original.affiliate.affiliateDetails.billingAddress.city'] }},
+                  {{ audit.data?.['original.affiliate.affiliateDetails.billingAddress.post'] }}
+
+                  <span *ngIf="audit.data?.['original.affiliate.affiliateDetails.billingAddress.country']">
+                    ,
+                    {{ 'global.country.' + audit.data?.['original.affiliate.affiliateDetails.billingAddress.country'] | translate }}
+                  </span>
+                </s>
+
+              </span>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
     </div>
+
   </div>
-  
+
+</div>

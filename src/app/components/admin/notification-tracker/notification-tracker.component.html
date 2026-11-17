@@ -1,0 +1,151 @@
+
+<!-- Global Email Notification Toaster -->
+<ng-container *ngIf="notification as current">
+
+  <div
+    *ngIf="current.visible"
+    class="notification-toast"
+    [ngClass]="{
+      'toast-processing': current.processing,
+      'toast-success': current.status === 'SUCCESS',
+      'toast-warning': current.status === 'PARTIAL_SUCCESS',
+      'toast-danger':
+        current.status === 'FAILED' ||
+        current.status === 'UNKNOWN'
+    }"
+    role="status"
+    aria-live="polite">
+
+    <!-- Toast Header -->
+    <div class="toast-header">
+
+      <div class="toast-title">
+
+        <!-- Processing Spinner -->
+        <span
+          *ngIf="current.processing"
+          class="spinner-border spinner-border-sm text-primary">
+        </span>
+
+        <!-- Success Icon -->
+        <span
+          *ngIf="current.status === 'SUCCESS'"
+          class="status-icon success-icon">
+          ✓
+        </span>
+
+        <!-- Warning / Failure Icon -->
+        <span
+          *ngIf="
+            current.status === 'PARTIAL_SUCCESS' ||
+            current.status === 'FAILED' ||
+            current.status === 'UNKNOWN'
+          "
+          class="status-icon warning-icon">
+          !
+        </span>
+
+        <strong>Email Notifications</strong>
+
+      </div>
+
+      <!-- Dismiss Button -->
+      <button
+        type="button"
+        class="toast-close"
+        aria-label="Dismiss notification"
+        (click)="dismiss()">
+        &times;
+      </button>
+
+    </div>
+
+    <!-- Toast Body -->
+    <div class="toast-body">
+
+      <strong>
+        {{ current.message }}
+      </strong>
+
+      <!-- Processing Message -->
+      <p *ngIf="current.processing">
+        Email notifications are being processed.
+        You can continue using the application.
+      </p>
+
+      <!-- Final Recipient Statistics -->
+      <div
+        *ngIf="
+          current.completed &&
+          current.status !== 'UNKNOWN' &&
+          current.status !== 'ALREADY_NOTIFIED'
+        "
+        class="notification-statistics">
+
+        <div>
+          <span>Total Recipients</span>
+          <strong>
+            {{ current.totalRecipients }}
+          </strong>
+        </div>
+
+        <div>
+          <span>Emails Sent</span>
+          <strong class="sent-count">
+            {{ current.sentCount }}
+          </strong>
+        </div>
+
+        <div>
+          <span>Failed</span>
+          <strong class="failed-count">
+            {{ current.failedCount }}
+          </strong>
+        </div>
+
+      </div>
+
+      <!-- Final Progress Bar -->
+      <div
+        *ngIf="
+          current.completed &&
+          current.totalRecipients > 0
+        "
+        class="progress">
+
+        <div
+          class="progress-bar"
+          [style.width.%]="progressPercentage">
+        </div>
+
+      </div>
+
+      <!-- Processing Indicator -->
+      <div
+        *ngIf="current.processing"
+        class="processing-indicator">
+
+        <span class="processing-line"></span>
+
+      </div>
+
+      <!-- Error Details -->
+      <div
+        *ngIf="current.errors.length > 0"
+        class="toast-errors">
+
+        <strong>Notification Errors</strong>
+
+        <ul>
+          <li *ngFor="let error of current.errors">
+            {{ error }}
+          </li>
+        </ul>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</ng-container>

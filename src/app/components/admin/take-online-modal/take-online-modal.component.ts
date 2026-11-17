@@ -1,9 +1,15 @@
+
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { catchError, of } from 'rxjs';
-import { ReleaseVersionsService } from 'src/app/services/release-versions/release-versions.service';
+
+import { ReleaseVersionsService } from
+  'src/app/services/release-versions/release-versions.service';
+
+import { NotificationTrackerService } from
+  'src/app/services/notification-tracker/notification-tracker.service';
+
 import { ModalComponent } from '../../common/modal/modal.component';
 
 @Component({
@@ -21,97 +27,90 @@ export class TakeOnlineModalComponent {
     notifyAffiliates: false
   };
 
-  alerts: { type: string, msg: string }[] = [];
+  alerts: { type: string; msg: string }[] = [];
 
   submitting = false;
 
   constructor(
     public activeModal: NgbActiveModal,
-    private releaseVersionsService: ReleaseVersionsService
+    private releaseVersionsService: ReleaseVersionsService,
+    private notificationTrackerService: NotificationTrackerService
   ) {}
 
   ok(): void {
 
+    if (this.submitting) {
+      return;
+    }
+
     this.submitting = true;
     this.alerts = [];
+
+    // Determine whether email notification is selected.
+    const shouldNotify =
+      this.notify.notifyAffiliates &&
+      !this.releaseVersion.notified;
 
     const payload = {
       ...this.releaseVersion,
       releaseType: 'online',
-
-      // Preserve existing notified value
       notified: this.releaseVersion.notified
     };
 
+    // Step 1: Publish the release version.
     this.releaseVersionsService.update(
       this.releasePackage.releasePackageId,
       this.releaseVersion.releaseVersionId,
       payload
-    )
-    .pipe(
-      catchError(error => {
+    ).subscribe({
 
-        this.alerts.push({
-          type: 'danger',
-          msg: 'Network request failure [33]: please try again later.'
-        });
+      next: (updateResult) => {
+
+        // Step 2: Start notification using the global service.
+        if (shouldNotify) {
+
+          this.notificationTrackerService.startNotification(
+            String(this.releasePackage.releasePackageId),
+            String(this.releaseVersion.releaseVersionId),
+            this.releaseVersion
+          );
+
+        }
+
+        // Step 3: Close the publishing modal immediately.
+        // The notification request continues independently.
+        this.submitting = false;
+
+        this.activeModal.close(updateResult);
+
+      },
+
+      error: (error) => {
+
+        console.error(
+          'Failed to publish release version',
+          error
+        );
 
         this.submitting = false;
 
-        return of(null);
-      })
-    )
-    .subscribe(updateResult => {
-
-      if (!updateResult) {
-        return;
-      }
-
-      // Notify only if checkbox selected
-      // and already not notified before
-      if (
-        this.notify.notifyAffiliates &&
-        !this.releaseVersion.notified
-      ) {
-
-        this.releaseVersionsService.notify(
-          this.releasePackage.releasePackageId,
-          this.releaseVersion.releaseVersionId,
-          this.releaseVersion
-        )
-        .pipe(
-          catchError(error => {
-
-            console.warn('Failed to notify affiliates', error);
-
-            return of(null);
-          })
-        )
-        .subscribe(() => {
-
-          // Update UI state after successful notification
-          this.releaseVersion.notified = true;
-
-          this.activeModal.close(updateResult);
-
+        this.alerts.push({
+          type: 'danger',
+          msg: 'Unable to publish the release version. Please try again.'
         });
-
-      } else {
-
-        this.activeModal.close(updateResult);
 
       }
 
     });
-
   }
 
   close(): void {
-    this.activeModal.dismiss();
-  }
 
-  closeAlert(alert: { type: string, msg: string }): void {
-    this.alerts = this.alerts.filter(a => a !== alert);
+    if (this.submitting) {
+      return;
+    }
+
+    this.activeModal.dismiss();
   }
 
 }

@@ -2,10 +2,17 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { catchError, map, Observable, throwError } from 'rxjs';
 import { API_ROUTES } from 'src/app/routes-config-api';
-
+export interface NotificationResponse {
+  totalRecipients: number;
+  sentCount: number;
+  failedCount: number;
+  status: string;
+  errors: string[];
+}
 @Injectable({
   providedIn: 'root'
 })
+
 export class ReleaseVersionsService {
 
 
@@ -26,11 +33,19 @@ export class ReleaseVersionsService {
     );
   }
 
-  notify(releasePackageId: string, releaseVersionId: string, data: any): Observable<any> {
-    return this.http.post<any>(`${this.apiUrl}/releasePackages/${releasePackageId}/releaseVersions/${releaseVersionId}/notifications`, data).pipe(
-      catchError(this.handleError)
-    );
-  }
+notify(
+  releasePackageId: string,
+  releaseVersionId: string,
+  data: any
+): Observable<any> {
+
+  return this.http.post<any>(
+    `${this.apiUrl}/releasePackages/${releasePackageId}/releaseVersions/${releaseVersionId}/notifications`,
+    data
+  ).pipe(
+    catchError(this.handleError)
+  );
+}
 
   delete(releasePackageId: number, releaseVersionId: number): Observable<any> {
     const url = `${this.apiUrl}/releasePackages/${releasePackageId}/releaseVersions/${releaseVersionId}`;

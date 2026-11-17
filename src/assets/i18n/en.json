@@ -756,6 +756,7 @@
             "RELEASE_VERSION_TAKEN_ALPHA/BETA": "Release Version Taken Alpha/Beta",
             "LOGOUT_SUCCESS": "Logout Success",
             "RELEASE_VERSION_ARCHIVED": "Release Version Archived",
+            "RELEASE_VERSION_NOTIFICATION": "Release Version Notification",
             "RELEASE_VERSION_UNARCHIVED": "Release Version Unarchived"
         }
     },

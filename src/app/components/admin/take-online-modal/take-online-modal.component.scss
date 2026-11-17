@@ -1,38 +1,25 @@
-.modal-header {
-    padding: 15px;
-    border-bottom: 1px solid #e5e5e5;
-    min-height: 16.42857143px;
-}
 
-.modal-body {
-    position: relative;
-    padding: 20px;
-}
+.release-information {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 
-.modal-footer {
-    margin-top: 15px;
-    padding: 19px 20px 20px;
-    text-align: right;
-    border-top: 1px solid #e5e5e5;
-    background-color: #fbfbfb;
-}
-
-label {
-    display: inline-block;
-    margin-bottom: 5px;
-    font-weight: bold;
+  label {
+    font-weight: 600;
+    margin-right: 6px;
+  }
 }
 
 .notification-disabled {
-    opacity: 0.5;
-    filter: blur(0.3px);
-    pointer-events: none;
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .notification-warning {
-    margin-left: 1.25rem;
-    margin-top: 6px;
-    font-size: 0.85em;
-    color: #dc3545;
-    font-weight: 500;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 5px;
+  background-color: #fff3cd;
+  color: #856404;
+  font-size: 13px;
 }

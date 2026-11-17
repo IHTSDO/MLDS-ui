@@ -1,66 +1,58 @@
+
 <app-modal
   [title]="'Confirm Publishing Version'"
   [alerts]="alerts"
   [cancelText]="'No'"
-  [submitText]="'Yes'"
+  [submitText]="submitting ? 'Publishing...' : 'Yes'"
   [isSubmitting]="submitting"
   (onCancel)="close()"
   (onSubmit)="ok()">
 
   <ng-container modal-body>
 
-    <div
-      *ngFor="let alert of alerts"
-      class="alert"
-      [ngClass]="{
-        'alert-success': alert.type === 'success',
-        'alert-danger': alert.type === 'danger'
-      }">
-
-      {{ alert.msg }}
-
-      <button
-        type="button"
-        class="btn-close"
-        aria-label="Close"
-        (click)="closeAlert(alert)">
-      </button>
-
-    </div>
-
+    <!-- Release Information -->
     <p>
       Please verify that you have selected the correct version before publishing:
     </p>
 
-    <div>
-      <label>Package Name: </label>
-      <span>{{ releasePackage.name }}</span>
-    </div>
+    <div class="release-information">
 
-    <div>
-      <label>Package Version: </label>
-      <span>{{ releaseVersion.name }}</span>
+      <div>
+        <label>Package Name:</label>
+        <span>{{ releasePackage.name }}</span>
+      </div>
+
+      <div>
+        <label>Package Version:</label>
+        <span>{{ releaseVersion.name }}</span>
+      </div>
+
     </div>
 
     <br>
 
+    <!-- Notification Checkbox -->
     <form class="space">
 
-      <div [class.notification-disabled]="releaseVersion.notified">
+      <div
+        [class.notification-disabled]="releaseVersion.notified">
 
         <label>
+
           <input
             type="checkbox"
             name="notifyAffiliates"
             [(ngModel)]="notify.notifyAffiliates"
             [disabled]="releaseVersion.notified">
 
-          Notify by email, all the affiliates who have access to versions in this release
+          Notify by email, all the affiliates who have access
+          to versions in this release
+
         </label>
 
       </div>
 
-      <!-- Warning shown only when already notified -->
+      <!-- Already Notified Warning -->
       <div
         *ngIf="releaseVersion.notified"
         class="notification-warning">
