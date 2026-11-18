@@ -215,7 +215,16 @@
           
 
           <td class="col-md-1">{{affiliateActiveDetails(affiliate)?.address?.country?.commonName}}</td>
-          <td class="col-md-1">{{affiliate?.homeMember?.key}}</td>
+          <td class="col-md-1">
+            <div class="member-cell">
+              <span class="member-key">{{affiliate?.homeMember?.key}}</span>
+              <span *ngIf="homeMember && affiliate?.homeMember?.key && affiliate?.homeMember?.key !== homeMember" 
+                    class="badge-extension" 
+                    title="Extension Applicant">
+                Extension
+              </span>
+            </div>
+          </td>
           <td class="col-md-2"><a [href]="'mailto:' + affiliate.affiliateDetails?.email">{{affiliateActiveDetails(affiliate)?.email}}</a></td>
           <td class="col-md-1"><a class="review-button" (click)="viewAffiliate(affiliate.affiliateId)"><i class="fa fa-eye"></i> View</a></td>
         </tr>

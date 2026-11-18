@@ -516,6 +516,8 @@ loadMoreAffiliatess(): void {
       const year = date.getFullYear();
       return `${day}/${month}/${year}`;
     };
+    const isExtension = this.homeMember && affiliate?.homeMember?.key && affiliate.homeMember.key !== this.homeMember;
+    const relationship = isExtension ? 'Extension Applicant' : 'Home Member';
     return [
       affiliate?.affiliateId,
       `${affiliateDetails?.firstName || ''} ${affiliateDetails?.lastName || ''}`.trim(),
@@ -524,6 +526,7 @@ loadMoreAffiliatess(): void {
       [response ,otherText].filter(value => value), this.translateService.instant('affiliate.standingState.' + (affiliate?.standingState || '')),
       affiliateDetails?.address?.country?.commonName || '',
       affiliate?.homeMember?.key || '',
+      relationship,
       affiliateDetails?.email || '',
       affiliateDetails?.billingAddress?.street || '',
       affiliateDetails?.billingAddress?.city || '',
@@ -546,6 +549,7 @@ loadMoreAffiliatess(): void {
       'Standing',
       'Home Country',
       'Member',
+      'Relationship',
       'Email',
       'Billing Street',
       'Billing City',
