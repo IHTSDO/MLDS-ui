@@ -757,7 +757,9 @@
             "LOGOUT_SUCCESS": "Logout Success",
             "RELEASE_VERSION_ARCHIVED": "Release Version Archived",
             "RELEASE_VERSION_NOTIFICATION": "Release Version Notification",
-            "RELEASE_VERSION_UNARCHIVED": "Release Version Unarchived"
+            "RELEASE_VERSION_UNARCHIVED": "Release Version Unarchived",
+            "MEMBER_ACTIVE_UPDATED": "Member Active Updated",
+            "TRIGGERED_AUTO_DEACTIVATION": "Triggered Auto Deactivation"
         }
     },
     "errors": {
