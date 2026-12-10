@@ -33,30 +33,43 @@ export class AuthBootstrapService {
     }
 
     const imsCookieName = this.imsConfigService.getImsCookieName();
-
-    if (!imsCookieName) {
-      return;
-    }
-
-    const token = this.getCookie(imsCookieName);
-
-    if (!token) {
-
-      return;
-    }
-
+    const token = imsCookieName ? this.getCookie(imsCookieName) : null;
 
     if (this.authenticationService.isLoggedIn()) {
+      try {
+        const user = await firstValueFrom(
+          this.authenticationService.getAccountDetails()
+        );
+        this.authenticationService.loginStatus = true;
+        this.authenticationService.handleUserDetails(user);
+        return;
+      } catch {
+        if (this.authenticationService.isImsSession() && token) {
+          try {
+            await firstValueFrom(this.restoreSession());
+            const user = await firstValueFrom(
+              this.authenticationService.getAccountDetails()
+            );
+            this.authenticationService.loginStatus = true;
+            this.authenticationService.handleUserDetails(user);
+            localStorage.setItem('loginType', 'IMS');
+            return;
+          } catch (restoreError) {
+            console.error('Bootstrap: unable to restore expired IMS session:', restoreError);
+          }
+        }
+
+        this.authenticationService.invalidate();
+        return;
+      }
+    }
+
+    if (!token) {
       return;
     }
 
     try {
-
-      try {
-        await firstValueFrom(this.restoreSession());
-      } catch {
-
-      }
+      await firstValueFrom(this.restoreSession());
 
       const user = await firstValueFrom(
         this.authenticationService.getAccountDetails()
@@ -66,13 +79,10 @@ export class AuthBootstrapService {
       this.authenticationService.handleUserDetails(user);
       localStorage.setItem('loginType', 'IMS');
 
-
       const destination = this.resolveDestination(user.roles ?? []);
-
 
       const hash = window.location.hash;
       if (this.isAtRootWithoutHash() || hash.includes('/login') || hash.includes('/landing')) {
-
         window.location.replace(destination);
       }
 
@@ -80,7 +90,6 @@ export class AuthBootstrapService {
 
       console.error('Bootstrap: unable to restore IMS session:', error);
       this.authenticationService.invalidate();
-
 
     }
 
