@@ -59,7 +59,7 @@ export class ContactInfoComponent implements OnInit {
       countryNotificationsOnly: [{ value: false, disabled: this.readOnly }],
       firstName: ['', Validators.required],
       lastName: ['', Validators.required],
-      email: ['', [Validators.required, Validators.email], [this.uniqueEmailValidator('email')]],
+      email: [{ value: '', disabled: true },[Validators.required, Validators.email], [this.uniqueEmailValidator('email')]],
       alternateEmail: ['', [Validators.email], [this.uniqueEmailValidator('alternateEmail')]],
       thirdEmail: ['', [Validators.email], [this.uniqueEmailValidator('thirdEmail')]],
       landlineNumber: [''],

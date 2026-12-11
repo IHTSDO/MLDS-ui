@@ -175,7 +175,7 @@
                                 <div class="form-group" *ngIf="isStaffOrAdmin">
                                     <label for="email"><b>{{ 'views.contactInfo.contact.email.name' | translate | compareText: 'Email' }}:</b></label>
                                     <input id="email" class="form-control" type="email" placeholder="{{'views.contactInfo.contact.email.placeholder' | translate }}" 
-                                        formControlName="email" [attr.disabled]="readOnly ? true : null" />
+                                        formControlName="email"/>
                                     <div
                                         *ngIf="form.get('email')?.invalid && (form.get('email')?.touched || formSubmitted)">
                                         <p class="help-block" *ngIf="form.get('email')?.errors?.['required']">{{ 'form.requiredField' | translate | compareText: 'Required field.' }}
