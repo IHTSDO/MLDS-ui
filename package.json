@@ -9,7 +9,8 @@
     "watch": "ng build --watch --configuration development",
     "cypress:open": "cypress open",
     "cypress:run": "cypress run",
-    "cypress:smoke": "cypress run --spec cypress/e2e/smoke.cy.ts"
+    "cypress:smoke": "cypress run --spec cypress/e2e/smoke.cy.ts",
+    "cypress:auth": "cypress run --spec \"cypress/e2e/auth/**/*.cy.ts\""
   },
   "browserslist": [
     "last 2 Chrome versions",
@@ -71,6 +72,7 @@
     "cypress": "^13.17.0",
     "cypress-mochawesome-reporter": "^3.8.4",
     "jasmine-core": "~4.6.0",
+    "mysql2": "^3.26.0",
     "typescript": "~5.9.2"
   }
 }

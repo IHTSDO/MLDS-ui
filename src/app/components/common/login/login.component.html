@@ -5,7 +5,7 @@
 
     <h1>{{ 'login.title' | translate | compareText:'Login' }}</h1>
 
-    <div class="alert alert-danger" *ngIf="authenticationError">
+    <div class="alert alert-danger" data-cy="login-error-alert" *ngIf="authenticationError">
       <div [innerHtml]="authenticationErrorMessageKey | translate"></div>
       <br>
       Did you forget your password?
@@ -49,7 +49,7 @@
       </div>
 
       <!-- Login Button -->
-      <button type="submit" class="btn btn-lg btn-primary" [disabled]="!username.trim()">
+      <button type="submit" class="btn btn-lg btn-primary" data-cy="login-submit-btn" [disabled]="!username.trim()">
 
         {{
         !usernameValidated
@@ -71,7 +71,7 @@
       <p [innerHTML]="'global.messages.info.register' | translate"></p>
 
       <p>
-        <a routerLink="/requestPasswordReset">
+        <a routerLink="/requestPasswordReset" data-cy="login-forgot-password-link">
           {{ 'login.form.forgot' | translate | compareText:'Forgot your password?' }}
         </a>
       </p>

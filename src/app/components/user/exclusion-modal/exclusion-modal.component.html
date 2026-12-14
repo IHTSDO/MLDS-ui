@@ -7,7 +7,7 @@
   [isSubmitting]="false"
   (onSubmit)="confirm()">
 
-  <div modal-body>
+  <div modal-body data-cy="exclusion-modal">
     <p>{{ countryName }} 
       <span>{{ 'register.messages.excludemessage.link' | translate | compareText:'does not use MLDS to distribute SNOMED CT. To register to download SNOMED CT, you can find more information by going to this link -' }}</span>&nbsp;
       <a [href]="urlRegistration" target="_blank">{{ urlRegistration }}</a>.

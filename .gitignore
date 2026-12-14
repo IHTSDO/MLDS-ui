@@ -39,3 +39,10 @@ testem.log
 # System Files
 .DS_Store
 Thumbs.db
+
+# Cypress
+cypress.env.json
+cypress/videos/
+cypress/screenshots/
+cypress/reports/
+cypress/downloads/

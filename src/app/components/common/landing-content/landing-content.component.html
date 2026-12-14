@@ -2,7 +2,7 @@
 	<div class="row">
 		<div class="col-md-10">
 			<div class="main-login">
-				<h2 class="title-mlds">{{'views.landingPage.appName' | translate | compareText :'Member Licensing and Distribution Service'}}</h2>
+				<h2 class="title-mlds" data-cy="landing-title">{{'views.landingPage.appName' | translate | compareText :'Member Licensing and Distribution Service'}}</h2>
 				<p>
 					<b>{{'global.word.welcome' | translate | compareText :'Welcome'}}</b>
 				</p>
@@ -14,10 +14,10 @@
 					<span [innerHTML]="'views.landingPage.furtherDetails' | translate"></span>
 				  </p>
 				   
-				<a class="btn btn-success btn-lg" [routerLink]="['/register']" >{{'global.menu.account.register' | translate | compareText : 'Register'}}</a>
+				<a class="btn btn-success btn-lg" data-cy="landing-register-link" [routerLink]="['/register']" >{{'global.menu.account.register' | translate | compareText : 'Register'}}</a>
 					<p>
 						<span>{{ 'global.word.or' | translate }}</span>&nbsp;
-						<a [routerLink]="['/login']">{{ 'views.landingPage.loginHere' | translate | compareText: 'login here' }}</a>
+						<a data-cy="landing-login-link" [routerLink]="['/login']">{{ 'views.landingPage.loginHere' | translate | compareText: 'login here' }}</a>
 					  </p>
 					  
 			</div>

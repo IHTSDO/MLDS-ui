@@ -4,16 +4,19 @@
 		<div class="col-md-8">
 			<h1>{{'views.activate.title' | translate | compareText: 'Activation'}}</h1>
 
-			<div class="alert alert-success" *ngIf="success">
-				<strong>{{'views.activate.messages.success.title' | translate | compareText: 'User account has been created.'}}</strong>
-				
+			<div class="alert alert-success" data-cy="activate-success-alert" *ngIf="success">
+				<strong>{{'views.activate.messages.success.title' | translate | compareText: 'User account has been
+					created.'}}</strong>
+
 				<div *ngIf="successMessage" [innerHTML]="successMessage"></div>
 
 			</div>
 
-			<div class="alert alert-danger" *ngIf="error">
-				<strong>{{'views.activate.messages.error.title' | translate | compareText :'Your user could not be activated.'}}</strong>
-				<span>{{'views.activate.messages.error.body' |translate | compareText : 'Please use the registration form to sign up. If you are still encountering difficulties, please contact support.'}}</span>
+			<div class="alert alert-danger" data-cy="activate-error-alert" *ngIf="error">
+				<strong>{{'views.activate.messages.error.title' | translate | compareText :'Your user could not be
+					activated.'}}</strong>
+				<span>{{'views.activate.messages.error.body' |translate | compareText : 'Please use the registration
+					form to sign up. If you are still encountering difficulties, please contact support.'}}</span>
 			</div>
 		</div>
 		<div class="col-md-2"></div>

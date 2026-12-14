@@ -1,4 +1,5 @@
 import { defineConfig } from 'cypress';
+import { cleanupTestUser, getActivationKey, getResetToken } from './cypress/support/db';
 
 export default defineConfig({
   video: true,
@@ -29,11 +30,20 @@ export default defineConfig({
     setupNodeEvents(on, config) {
       require('cypress-mochawesome-reporter/plugin')(on);
 
-      // Register custom Node tasks (e.g., DB activation/reset key lookups) here
+      // Register custom Node tasks (e.g., DB activation/reset key lookups)
       on('task', {
         log(message: string) {
           console.log(message);
           return null;
+        },
+        getActivationKey(email: string) {
+          return getActivationKey(config.env, email);
+        },
+        getResetToken(email: string) {
+          return getResetToken(config.env, email);
+        },
+        cleanupTestUser(email: string) {
+          return cleanupTestUser(config.env, email);
         }
       });
 
