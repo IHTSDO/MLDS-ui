@@ -31,7 +31,7 @@
           {{ 'login.form.password' | translate | compareText:'Password' }}
         </label>
 
-        <input type="password" class="form-control" id="password"
+        <input #passwordInput type="password" class="form-control" id="password"
           placeholder="{{ 'login.form.password.placeholder' | translate }}" [(ngModel)]="password" name="password"
           autocomplete="current-password" [disabled]="!isEmailUser">
       </div>
@@ -49,7 +49,7 @@
       </div>
 
       <!-- Login Button -->
-      <button type="submit" class="btn btn-lg btn-primary" [disabled]="!username.trim()">
+      <button type="submit" class="btn btn-lg btn-primary" [disabled]="!username.trim() || submitting">
 
         {{
         !usernameValidated

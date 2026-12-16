@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs/operators';
@@ -37,6 +37,8 @@ export class LoginComponent implements OnInit {
 
   usernameValidated: boolean = false;
 
+  @ViewChild('passwordInput') passwordInput?: ElementRef<HTMLInputElement>;
+
   routes = ROUTES;
 
   constructor(
@@ -45,7 +47,8 @@ export class LoginComponent implements OnInit {
     private router: Router,
     private applicationUtilsService: ApplicationUtilsService,
     private userAffiliateService: UserAffiliateService,
-    private imsConfigService: ImsConfigService
+    private imsConfigService: ImsConfigService,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {}
@@ -85,6 +88,10 @@ export class LoginComponent implements OnInit {
 
   login(): void {
 
+    if (this.submitting) {
+      return;
+    }
+
     this.authenticationError = false;
     this.authenticationErrorMessageKey = '';
 
@@ -94,8 +101,11 @@ export class LoginComponent implements OnInit {
       return;
     }
 
+    this.usernameValidated = true;
+
     if (this.isImsUser) {
 
+      this.submitting = true;
       const callbackUrl = `${window.location.origin}/`;
       const imsEndpoint = this.imsConfigService.getImsEndpoint();
       const keycloakEndpoint = this.imsConfigService.getKeycloakEndpoint();
@@ -115,11 +125,17 @@ export class LoginComponent implements OnInit {
       return;
     }
 
+    if (!this.password) {
+      this.cdr.detectChanges();
+      this.passwordInput?.nativeElement.focus();
+      return;
+    }
+
     this.submitting = true;
 
     this.authenticationService
       .login(
-        this.username,
+        username,
         this.password,
         this.rememberMe
       )
