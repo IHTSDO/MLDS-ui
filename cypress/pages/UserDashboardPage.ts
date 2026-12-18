@@ -28,6 +28,10 @@ class UserDashboardPage {
     return cy.get('[data-cy="dashboard-standing-badge"]');
   }
 
+  getDeclinedAlert() {
+    return cy.get('[data-cy="dashboard-declined-alert"]');
+  }
+
   clickViewAllReleases() {
     cy.get('[data-cy="dashboard-view-all-releases-link"]').click();
   }

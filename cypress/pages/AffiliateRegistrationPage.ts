@@ -84,10 +84,14 @@ class AffiliateRegistrationPage {
 
     cy.get('[data-cy="affiliate-alternate-email-input"]').clear().type(data.alternateEmail);
 
-    cy.get('[data-cy="usage-current-input"]').clear().type(data.currentUsage);
-    cy.get('[data-cy="usage-planned-input"]').clear().type(data.plannedUsage);
-    cy.get('[data-cy="usage-purpose-input"]').clear().type(data.purpose);
-    cy.get('[data-cy="usage-status-select"]').select(data.implementationStatus);
+    cy.get('[data-cy="usage-current-input"]').then(($el) => {
+      if (!$el.is(':disabled')) {
+        cy.wrap($el).clear().type(data.currentUsage);
+        cy.get('[data-cy="usage-planned-input"]').clear().type(data.plannedUsage);
+        cy.get('[data-cy="usage-purpose-input"]').clear().type(data.purpose);
+        cy.get('[data-cy="usage-status-select"]').select(data.implementationStatus);
+      }
+    });
   }
 
   acceptSnomedTerms() {

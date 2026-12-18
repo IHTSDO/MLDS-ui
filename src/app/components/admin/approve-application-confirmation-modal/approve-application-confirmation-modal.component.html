@@ -1,14 +1,7 @@
-<app-modal
-  [title]="'Application Accepted'"
-  [submitText]="'Close'"
-  [formGroup]="null"
-  [cancelText]="''"
-  [isSubmitting]="submitting"
-  [alerts]="alerts"
-  (onCancel)="dismiss()"
-  (onSubmit)="close()">
-  
-<div modal-body>
-  <p>A confirmation email was sent to the applicant.</p> 
-</div>
+<app-modal [title]="'Application Accepted'" [submitText]="'Close'" [formGroup]="null" [cancelText]="''"
+  [isSubmitting]="submitting" [alerts]="alerts" (onCancel)="dismiss()" (onSubmit)="close()">
+
+  <div modal-body data-cy="approve-app-confirmation-modal">
+    <p>A confirmation email was sent to the applicant.</p>
+  </div>
 </app-modal>

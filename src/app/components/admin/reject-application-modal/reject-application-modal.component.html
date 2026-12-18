@@ -1,15 +1,9 @@
-<app-modal
-  [title]="'Decline Application'"
-  [alerts]="alerts"
-  [cancelText]="'Cancel'"
-  [submitText]="'Yes, decline application'"
-  [isSubmitting]="submitting"
-  [buttonType]="'delete'" 
-  (onCancel)="dismiss()"
+<app-modal [title]="'Decline Application'" [alerts]="alerts" [cancelText]="'Cancel'"
+  [submitText]="'Yes, decline application'" [isSubmitting]="submitting" [buttonType]="'delete'" (onCancel)="dismiss()"
   (onSubmit)="ok()">
 
   <ng-container modal-body>
-    <p>Send reason for declining to 
+    <p data-cy="reject-app-modal">Send reason for declining to
       <a [href]="'mailto:' + application.affiliateDetails.email">{{ application.affiliateDetails.email }}</a>
     </p>
   </ng-container>

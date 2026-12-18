@@ -24,7 +24,7 @@
 	</div>
 </div>
 
-<div class="row" *ngIf="isRejected">
+<div class="row" *ngIf="isRejected" data-cy="dashboard-declined-alert">
 	<div class="col-sm-12">
 		<div class="alert alert-danger" role="alert">
 			<div><strong>{{'views.userDashboard.warning.declined.title'|translate|compareText:'Affiliate Registration Declined'}}</strong>

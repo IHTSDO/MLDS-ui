@@ -1,116 +1,126 @@
 <div class="row">
-	<div class="col-md-12">
-		<div class="page-header">
-			<span class="language-option" ><a (click)="goToPendingApplication()" style="padding-top: 42px;"><i class="fa fa-angle-double-left"></i>  Back to Pending Applications</a></span>
-      <h1 style="margin-top: 33px;">{{application?.applicationType | enum:'application.applicationType.' | async}} Application Review</h1>
-		</div>
-	</div>
+  <div class="col-md-12">
+    <div class="page-header">
+      <span class="language-option"><a data-cy="review-back-btn" (click)="goToPendingApplication()"
+          style="padding-top: 42px;"><i class="fa fa-angle-double-left"></i> Back to Pending Applications</a></span>
+      <h1 data-cy="review-app-title" style="margin-top: 33px;">{{application?.applicationType | enum:'application.applicationType.' | async}}
+        Application Review</h1>
+    </div>
+  </div>
 </div>
 
 <div class="row">
-    <div class="col-md-8">
-        <!-- Warning Alerts -->
-        <div *ngIf="showNonMemberAlert" class="alert alert-warning">
-          You can view applications submitted to other Member Registration Centres, but you cannot process them.
-        </div>
-        <div *ngIf="showNonPendingAlert && !showNonMemberAlert" class="alert alert-warning">
-          You are viewing an application with the Change Requested Status, and the applicant has not re-submitted.
-        </div>
+  <div class="col-md-8">
+    <!-- Warning Alerts -->
+    <div *ngIf="showNonMemberAlert" class="alert alert-warning">
+      You can view applications submitted to other Member Registration Centres, but you cannot process them.
+    </div>
+    <div *ngIf="showNonPendingAlert && !showNonMemberAlert" class="alert alert-warning">
+      You are viewing an application with the Change Requested Status, and the applicant has not re-submitted.
+    </div>
 
-        <div *ngFor="let alert of alerts" class="alert" [ngClass]="{'alert-success': alert.type === 'success', 'alert-danger': alert.type === 'danger'}">
-          {{ alert.msg }}
-          <button type="button" class="btn-close" aria-label="Close" (click)="closeAlert(alert)"></button>
-        </div>
+    <div *ngFor="let alert of alerts" data-cy="review-alert" class="alert"
+      [ngClass]="{'alert-success': alert.type === 'success', 'alert-danger': alert.type === 'danger'}">
+      {{ alert.msg }}
+      <button type="button" class="btn-close" aria-label="Close" (click)="closeAlert(alert)"></button>
+    </div>
 
-      
-        <!-- Applicant Information -->
-        <div class="applicant-info">
-          <p><strong>Application No:</strong> {{ application?.applicationId }}</p>
-          <div *ngIf="application?.organizationName">
-            <h4 class="application-title">
-              {{ application?.organizationName }} - {{ application?.name }}
-              <span class="label label-success">
-                {{'approval.state.'+application.approvalState|translate}}
-              </span>
-            </h4>
-            <p><b>Application Date: {{ application?.submittedAt | date: 'yyyy-MM-dd' }}</b></p>
-          </div>
+
+    <!-- Applicant Information -->
+    <div class="applicant-info">
+      <p><strong>Application No:</strong> {{ application?.applicationId }}</p>
+      <div *ngIf="application?.organizationName">
+        <h4 class="application-title">
+          {{ application?.organizationName }} - {{ application?.name }}
+          <span class="label label-success">
+            {{'approval.state.'+application.approvalState|translate}}
+          </span>
+        </h4>
+        <p><b>Application Date: {{ application?.submittedAt | date: 'yyyy-MM-dd' }}</b></p>
+      </div>
+      <hr>
+      <app-application-summary-block [application]="application"
+        [commercialUsageInstitutionsByCountry]="commercialUsageInstitutionsByCountry"
+        [usageCountryCountslist]="usageCountryCountslist" [showAuditPanel]="true"></app-application-summary-block>
+    </div>
+  </div>
+  <div class="col-md-4 container">
+    <div class="well-inactive">
+      <div *ngIf="application?.applicationType === 'PRIMARY'">
+        <label><b>Search Existing Affiliates</b></label>
+        <div class="input-group search-box">
+          <input type="text" [(ngModel)]="searchInputValue" (input)="onSearch($event)"
+            placeholder="Search affiliate or contact name" class="form-control" />
+          <span class="input-group-append">
+            <span class="input-group-text"><i class="fa fa-search"></i></span>
+          </span>
+        </div>
+      </div>
+
+
+
+      <div class="search-results" *ngIf="showComparisonAffiliate">
+
+        <div *ngFor="let affiliate of searchResults" class="search-item" (click)="selectAffiliate(affiliate)">
+          <h5>{{affiliate.application.affiliateDetails.organizationName}} -
+            {{affiliate.application.affiliateDetails.firstName}} {{affiliate.application.affiliateDetails.lastName}}
+          </h5>
+          <p>
+            {{affiliate.application.affiliateDetails.address.street}}<br>
+            {{affiliate.application.affiliateDetails.address.city}},
+            {{affiliate.application.affiliateDetails.address.country.commonName}}<br>
+            <b>Usage Type:</b> {{affiliate.application.type ? ('affiliate.type.'+affiliate.application.type | translate)
+            : ''}} - {{affiliate.application.subType ? ('affiliate.subType.'+affiliate.application.subType | translate)
+            : ''}}<br>
+            <b>Type of Agreement:</b> {{ affiliate.application.affiliateDetails.agreementType ?
+            ('affiliate.agreementType.'+affiliate.application.affiliateDetails.agreementType | translate) : ''}}<br>
+            <b>Account Standing:</b> {{ affiliate.standingState ? ('affiliate.standingState.'+affiliate.standingState |
+            translate) : ''}}
+          </p>
           <hr>
-        <app-application-summary-block [application]="application" [commercialUsageInstitutionsByCountry]="commercialUsageInstitutionsByCountry" [usageCountryCountslist]="usageCountryCountslist" [showAuditPanel]="true"></app-application-summary-block>
         </div>
       </div>
-      <div class="col-md-4 container">
-      <div class="well-inactive">
-        <div *ngIf="application?.applicationType === 'PRIMARY'">
-            <label><b>Search Existing Affiliates</b></label>
-            <div class="input-group search-box">
-                <input type="text"
-                [(ngModel)]="searchInputValue"
-                      (input)="onSearch($event)"
-                       placeholder="Search affiliate or contact name"
-                       class="form-control" />
-                       <span class="input-group-append">
-                        <span class="input-group-text"><i class="fa fa-search"></i></span>
-                      </span>
-            </div>
+
+
+      <div class="search-result" *ngIf="comparisonAffiliate">
+        <div class="search-close">
+          Selected Search Result
+          <button class="close btn-close" (click)="closeComparisonAffiliate()">
+          </button>
         </div>
-
-
-
-        <div class="search-results" *ngIf="showComparisonAffiliate">
-
-            <div *ngFor="let affiliate of searchResults" class="search-item" (click)="selectAffiliate(affiliate)">
-                <h5>{{affiliate.application.affiliateDetails.organizationName}} - {{affiliate.application.affiliateDetails.firstName}} {{affiliate.application.affiliateDetails.lastName}}</h5>
-                <p>
-                    {{affiliate.application.affiliateDetails.address.street}}<br>
-                    {{affiliate.application.affiliateDetails.address.city}}, {{affiliate.application.affiliateDetails.address.country.commonName}}<br>
-                    <b>Usage Type:</b> {{affiliate.application.type ? ('affiliate.type.'+affiliate.application.type | translate) : ''}} - {{affiliate.application.subType ? ('affiliate.subType.'+affiliate.application.subType | translate) : ''}}<br>
-                    <b>Type of Agreement:</b> {{ affiliate.application.affiliateDetails.agreementType ? ('affiliate.agreementType.'+affiliate.application.affiliateDetails.agreementType | translate) : ''}}<br>
-                    <b>Account Standing:</b> {{ affiliate.standingState ? ('affiliate.standingState.'+affiliate.standingState | translate) : ''}}
-                </p>
-                <hr>
-            </div>
+        <div class="muted">
+          <app-application-summary-block [application]="comparisonAffiliate"
+            [showAuditPanel]="false"></app-application-summary-block>
         </div>
-
-
-        <div class="search-result" *ngIf="comparisonAffiliate">
-          <div class="search-close">
-              Selected Search Result
-              <button class="close btn-close" (click)="closeComparisonAffiliate()">
-              </button>
-          </div>
-          <div class="muted">
-          <app-application-summary-block [application]="comparisonAffiliate" [showAuditPanel]="false"></app-application-summary-block>
-          </div>
       </div>
 
 
-        <form [formGroup]="notesForm" (ngSubmit)="saveNotes()">
-          <div class="form-group">
-            <label class="notes-button"><b>Staff Notes</b></label>
-            <button class="btn btn-successs" 
-                    type="submit"
-                    style="float:right"
-                    [disabled]="isActionDisabled || notesForm.invalid">
-                    <i class="fa fa-spinner fa-spin" *ngIf="submitting"></i> Save
-            </button>
-            <textarea class="form-control" 
-                      rows="10" 
-                      formControlName="notesInternal" 
-                      [attr.disabled]="isNoteReadOnly ? true : null" style="resize: both;">
+      <form [formGroup]="notesForm" (ngSubmit)="saveNotes()">
+        <div class="form-group">
+          <label class="notes-button"><b>Staff Notes</b></label>
+          <button class="btn btn-successs" type="submit" data-cy="review-save-notes-btn" style="float:right"
+            [disabled]="isActionDisabled || notesForm.invalid">
+            <i class="fa fa-spinner fa-spin" *ngIf="submitting"></i> Save
+          </button>
+          <textarea class="form-control" rows="10" data-cy="review-notes-textarea" formControlName="notesInternal"
+            [attr.disabled]="isNoteReadOnly ? true : null" style="resize: both;">
             </textarea>
-          </div>
-        </form>
-
-
-        <div class="review-buttons">
-          <a class="btn btn-success btn-block approve" (click)="approveApplication()">Approve Application</a>
-          <a class="btn btn-danger btn-block" (click)="changeRequested()">Change Requested from Applicant</a>
-          <a class="btn btn-danger btn-block" (click)="reviewRequested()">Review Requested from Staff</a>
-          <br><br>
-          <a class="btn btn-danger btn-block" (click)="rejectApplication()">Decline Application</a>
         </div>
+      </form>
 
+
+      <div class="review-buttons">
+        <a class="btn btn-success btn-block approve" data-cy="review-approve-btn" (click)="approveApplication()">Approve
+          Application</a>
+        <a class="btn btn-danger btn-block" data-cy="review-change-requested-btn" (click)="changeRequested()">Change
+          Requested from Applicant</a>
+        <a class="btn btn-danger btn-block" data-cy="review-requested-btn" (click)="reviewRequested()">Review Requested
+          from Staff</a>
+        <br><br>
+        <a class="btn btn-danger btn-block" data-cy="review-reject-btn" (click)="rejectApplication()">Decline
+          Application</a>
       </div>
-      </div>
+
+    </div>
+  </div>
 </div>

@@ -4,7 +4,7 @@
       <div class="pending-header">
         <h2 class="d-flex justify-content-between align-items-center">
           <span>{{'pendingApplications.title' | translate| compareText: 'Pending Applications'}}</span>
-          <button class="csv-button download" type="button" (click)="generateCsv()">
+          <button class="csv-button download" data-cy="pending-apps-csv-btn" type="button" (click)="generateCsv()">
             <i class="fa fa-download"></i> Export as CSV
             <span *ngIf="generatingCsv">
               <i class="fa fa-spinner fa-spin"></i>
@@ -15,7 +15,8 @@
       <div class="d-flex" style="gap: 15px;">
         <div *ngIf="isAdmin">
           <span>Show: </span>
-          <select [(ngModel)]="showAllApplications" (change)="onShowApplicationsChange()">
+          <select data-cy="pending-apps-show-select" [(ngModel)]="showAllApplications"
+            (change)="onShowApplicationsChange()">
             <option value="0">
               {{'pendingApplications.show.myApplications' | translate |compareText: 'My Pending Applications'}}
             </option>
@@ -29,11 +30,11 @@
     </div>
 
     <div>
-      <table class="table table-hover title-colors" aria-label="pending-applications">
+      <table class="table table-hover title-colors" data-cy="pending-apps-table" aria-label="pending-applications">
         <thead>
           <tr>
             <th class="col-md-1" style=" color: #40ACD6;">
-              <a (click)="toggleField('applicationId')">
+              <a data-cy="pending-apps-sort-id" (click)="toggleField('applicationId')">
                 No.
                 <span *ngIf="orderByField !== 'applicationId'"><i class="fa fa-sort"></i></span>
                 <span *ngIf="orderByField === 'applicationId'">
@@ -201,7 +202,8 @@
         </thead>
         <tbody>
         <tbody appScrollTracker (scrollingFinished)="loadApplications()">
-          <tr class="language-option" *ngFor="let application of applications" (click)="goToApplication(application)">
+          <tr class="language-option" data-cy="pending-app-row" *ngFor="let application of applications"
+            (click)="goToApplication(application)">
             <td class="col-md-1">{{ application.applicationId }}</td>
             <td class="col-md-2">
               {{ application.affiliateDetails.firstName + ' ' + application.affiliateDetails.lastName }}
@@ -234,7 +236,8 @@
               <a href="mailto:{{ application.affiliateDetails.email }}">{{ application.affiliateDetails.email }}</a>
             </td>
             <td class="col-md-1">
-              <button type="button" class="review-button" (click)="goToApplication(application)">
+              <button type="button" class="review-button" data-cy="pending-app-review-btn"
+                (click)="goToApplication(application)">
                 <i class="fa fa-pencil"></i> {{'pendingApplications.table.review' | translate | compareText:'Review'}}
               </button>
 
