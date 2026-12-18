@@ -32,7 +32,7 @@
                                 <div class="form-group">
 
                                     <label for="usageType">{{'register.affiliateRegistration.usageType'|translate|compareText:'Usage Type'}}:<span class="text-danger">*</span></label>
-                                    <select formControlName="type" class="form-select input-md" (change)="onAffiliateTypeUpdated($event)">
+                                    <select formControlName="type" data-cy="affiliate-type-select" class="form-select input-md" (change)="onAffiliateTypeUpdated($event)">
                                         <option value="COMMERCIAL">{{ 'affiliate.types.extended.COMMERCIAL' | translate }}</option>
                                         <option value="ACADEMIC">{{ 'affiliate.types.extended.ACADEMIC' | translate }}</option>
                                         <option value="OTHER">{{ 'affiliate.types.extended.OTHER' | translate }}</option>
@@ -50,7 +50,7 @@
                                     *ngIf="affiliateApplicationForm?.get('type')?.value && affiliateApplicationForm?.get('type')?.value !== 'OTHER'">
                                     <label for="subType"
                                         >{{'views.contactInfo.admin.subtype.name'|translate|compareText:'Subtype'}}:<span class="text-danger">*</span></label>
-                                    <select formControlName="subType" class="form-select input-md"
+                                    <select formControlName="subType" data-cy="affiliate-subtype-select" class="form-select input-md"
                                         (blur)="autoSubmit()">
                                         <option value="" disabled selected>Select a subtype</option>
                                         <option *ngIf="affiliateApplicationForm?.get('type')?.value === 'COMMERCIAL'"
@@ -79,7 +79,7 @@
                                 <div class="form-group"
                                     *ngIf="affiliateApplicationForm?.get('type')?.value === 'OTHER'">
                                     <label for="other">{{'views.contactInfo.admin.other.name'|translate|compareText:'Other'}}:<span class="text-danger">*</span></label>
-                                    <input type="text" formControlName="otherText" class="form-control"
+                                    <input type="text" formControlName="otherText" data-cy="affiliate-other-text-input" class="form-control"
                                         (blur)="autoSubmit()">
 
 
@@ -100,7 +100,7 @@
                                 <!-- agreement type -->
                                 <div *ngIf="!billingHide" class="form-group">
                                     <label for="agreementType">{{'register.affiliateRegistration.typeOfAgreement'|translate|compareText:'Type of Agreement'}}:<span class="text-danger">*</span></label>
-                                    <select formControlName="agreementType" class="form-select" (blur)="autoSubmit()">
+                                    <select formControlName="agreementType" data-cy="affiliate-agreement-type-select" class="form-select" (blur)="autoSubmit()">
                                         <option *ngFor="let type of agreementTypeOptions" [value]="type">{{ 'affiliate.agreementType.'+type|translate }}
                                         </option>
                                     </select>
@@ -219,6 +219,7 @@
                                             [enablePlaceholder]="true"
                                             [maxLength]="15"
                                             [phoneValidation]="false"
+                                            data-cy="affiliate-contact-phone"
                                             name="contactPhone"
                                             formControlName="contactPhone"
                                             (countryChange)="onCountryChange($event)"
@@ -273,6 +274,7 @@
                                             [enablePlaceholder]="true"
                                             [maxLength]="15"
                                             [phoneValidation]="false"
+                                            data-cy="affiliate-mobile-phone"
                                             name="mobilePhone"
                                             formControlName="mobilePhone"
                                             (countryChange)="onCountryChangeM($event)"
@@ -527,7 +529,7 @@
                                         <div class="form-group">
                                             <label for="organizationName"
                                                 >{{'views.contactInfo.organization.name.name'|translate|compareText:'Organization Name'}}:<span class="text-danger">*</span></label>
-                                            <input class="form-control" formControlName="organizationName"
+                                            <input class="form-control" data-cy="affiliate-org-name-input" formControlName="organizationName"
                                                 placeholder="{{'views.contactInfo.organization.name.placeholder'|translate}}"
                                                 (blur)="autoSubmit()" />
                                             <div
@@ -550,7 +552,7 @@
                                         <div class="form-group">
                                             <label for="organizationType"
                                                 >{{'views.contactInfo.organization.type.name'|translate|compareText:'Organization Type'}}:<span class="text-danger">*</span></label>
-                                            <select formControlName="organizationType" class="form-select">
+                                            <select formControlName="organizationType" data-cy="affiliate-org-type-select" class="form-select">
                                                 <option *ngFor="let type of organizationTypes" [value]="type"
                                                     (blur)="autoSubmit()">{{ 'affiliate.organizationType.'+ type|translate }}
                                                 </option>
@@ -594,7 +596,7 @@
                                         <div class="form-group">
                                             <label for="address"
                                                 >{{'views.contactInfo.contact.address.name'|translate|compareText:'Address'}}:<span class="text-danger">*</span></label>
-                                            <input class="form-control" formControlName="address"
+                                            <input class="form-control" data-cy="affiliate-address-input" formControlName="address"
                                                 placeholder="{{ 'views.contactInfo.contact.address.placeholder'|translate}}"
                                                 (change)="copyAddress()" (blur)="autoSubmit()">
 
@@ -627,7 +629,7 @@
                                 <div class="row">
                                     <div class="col-md-3">
                                         <div class="form-group">
-                                            <input class="form-control" formControlName="city"
+                                            <input class="form-control" data-cy="affiliate-city-input" formControlName="city"
                                                 placeholder="{{ 'views.contactInfo.contact.city.placeholder'|translate }}"
                                                 (change)="copyAddress()" (blur)="autoSubmit()">
                                         </div>
@@ -646,7 +648,7 @@
                                     </div>
                                     <div class="col-md-3">
                                         <div class="form-group">
-                                            <input class="form-control" type="text" formControlName="postalCode"
+                                            <input class="form-control" data-cy="affiliate-postal-code-input" type="text" formControlName="postalCode"
                                                 placeholder="{{ 'views.contactInfo.contact.postcode.placeholder' |translate}}"
                                                 (change)="copyAddress()" (blur)="autoSubmit()">
                                         </div>
@@ -682,7 +684,7 @@
                                             <div class="form-group">
                                                 <label for="useOrganizationAddress"
                                                     >{{'views.contactInfo.contact.billingAddress.useOrganizationAddress'|translate|compareText:'Use Organization Address as Billing Address'}}</label>&nbsp;<input
-                                                    name="use" type="checkbox" formControlName="isSameAddress"
+                                                    name="use" type="checkbox" data-cy="affiliate-same-address-checkbox" formControlName="isSameAddress"
                                                     (change)="copyAddress()">
                                             </div>
                                         </div>
@@ -693,7 +695,7 @@
                                             <div class="form-group">
                                                 <label for="billingAddress"
                                                     >{{'views.contactInfo.contact.billingAddress.name'|translate|compareText:'Billing Address'}}:<span class="text-danger">*</span></label>
-                                                <input class="form-control" formControlName="billingAddress"
+                                                <input class="form-control" data-cy="affiliate-billing-address-input" formControlName="billingAddress"
                                                     placeholder="{{ 'views.contactInfo.contact.address.placeholder'|translate}}"
                                                     (blur)="autoSubmit()" />
 
@@ -726,7 +728,7 @@
                                     <div class="row">
                                         <div class="col-md-3">
                                             <div class="form-group">
-                                                <input class="form-control" formControlName="billingCity"
+                                                <input class="form-control" data-cy="affiliate-billing-city-input" formControlName="billingCity"
                                                     placeholder="{{ 'views.contactInfo.contact.city.placeholder' |translate}}"
                                                     (blur)="autoSubmit()" />
                                             </div>
@@ -744,7 +746,7 @@
                                         </div>
                                         <div class="col-md-3">
                                             <div class="form-group">
-                                                <input class="form-control" formControlName="billingPostCode"
+                                                <input class="form-control" data-cy="affiliate-billing-postcode-input" formControlName="billingPostCode"
                                                     placeholder="{{ 'views.contactInfo.contact.postcode.placeholder' | translate }}"
                                                     (blur)="autoSubmit()" />
                                             </div>
@@ -768,7 +770,7 @@
                                             <div class="form-group">
                                                 <label for="country"
                                                     >{{'views.contactInfo.contact.country.name'|translate|compareText:'Country'}}:<span class="text-danger">*</span></label>
-                                                <input class="form-control" type="text" placeholder="{{ 'views.contactInfo.contact.country.placeholder' | translate }}"
+                                                <input class="form-control" type="text" data-cy="affiliate-billing-country-input" placeholder="{{ 'views.contactInfo.contact.country.placeholder' | translate }}"
                                                     formControlName="billingCountry" [ngbTypeahead]="search"
                                                     [resultFormatter]="formatCountry" [inputFormatter]="formatCountry"
                                                     autocomplete="off" aria-autocomplete="list" aria-expanded="false" />
@@ -790,7 +792,7 @@
                                         <div class="form-group">
                                             <label for="alternateEmail"
                                                 >{{'views.contactInfo.contact.alternateEmail.name'|translate|compareText:'Alternate Email'}}:<span class="text-danger">*</span></label>
-                                            <input class="form-control" type="email"
+                                            <input class="form-control" type="email" data-cy="affiliate-alternate-email-input"
                                                 placeholder="{{ 'views.contactInfo.contact.email.placeholder' | translate}}"
                                                 formControlName="alternateEmail" (blur)="autoSubmit()" />
 
@@ -873,7 +875,7 @@
                         </p>
                         <div class="form-group">
                             <label>
-                                <input type="checkbox" formControlName="snoMedTC" />&nbsp;
+                                <input type="checkbox" data-cy="affiliate-snomed-tc-checkbox" formControlName="snoMedTC" />&nbsp;
                                 <span>
                                     <b>{{'register.affiliateRegistration.license.confirm'|translate|compareText:'I agree to the license'}}</b>
                                 </span>
@@ -885,8 +887,8 @@
                             </div>
                         </div>
                         <div class="panel-footer">
-                            <button type="button" class="btn btn-success" (click)="submit()">{{'register.form.button'|translate|compareText:'Start Registration'}}</button>
-                            <div class="has-error" *ngIf="submitAttempted && (!affiliateApplicationForm.valid || (usageLogComponent?.usageForm && !usageLogComponent.usageForm.valid))">
+                            <button type="button" class="btn btn-success" data-cy="affiliate-submit-btn" (click)="submit()">{{'register.form.button'|translate|compareText:'Start Registration'}}</button>
+                            <div class="has-error" data-cy="affiliate-form-error" *ngIf="submitAttempted && (!affiliateApplicationForm.valid || (usageLogComponent?.usageForm && !usageLogComponent.usageForm.valid))">
                                 <p class="help-block">{{'form.pleaseFix'|translate|compareText:'Please fix the errors listed above.'}}</p>
                             </div>
                         </div>

@@ -61,7 +61,7 @@
           </span>
 
           <button class="greenbutton" *ngIf="sessionService.isAuthenticated() && !isAccountDeactivated && isPrimaryApplicationApproved && !isIHTSDOPackage(memberReleases.member) && isMembershipUnstarted(memberReleases.member)" 
-          (click)="packageUtilService.openExtensionApplication(releasePackage)">
+          data-cy="view-releases-apply-extension-btn" (click)="packageUtilService.openExtensionApplication(releasePackage)">
           {{'views.releases.warning.apply' | translate |compareText:'Apply for extension'}}
           </button>
 
@@ -125,7 +125,7 @@
             </span>
   
             <button class="greenbutton"  *ngIf="sessionService.isAuthenticated() && !isAccountDeactivated && isPrimaryApplicationApproved && !isIHTSDOPackage(memberReleases.member) && isMembershipUnstarted(memberReleases.member)"
-            (click)="packageUtilService.openExtensionApplication(releasePackage)">
+            data-cy="view-releases-apply-extension-btn" (click)="packageUtilService.openExtensionApplication(releasePackage)">
             {{'views.releases.warning.apply' | translate |compareText:'Apply for extension'}}
             </button>
   
@@ -192,7 +192,7 @@
               </span>
     
               <button class="greenbutton"  *ngIf="sessionService.isAuthenticated() && !isAccountDeactivated && isPrimaryApplicationApproved && !isIHTSDOPackage(memberReleases.member) && isMembershipUnstarted(memberReleases.member)"
-              (click)="packageUtilService.openExtensionApplication(releasePackage)">
+              data-cy="view-releases-apply-extension-btn" (click)="packageUtilService.openExtensionApplication(releasePackage)">
               {{'views.releases.warning.apply' | translate |compareText:'Apply for extension'}}
               </button>
     
@@ -273,7 +273,7 @@
                                   </span>
                         
                                   <button class="greenbutton" *ngIf="sessionService.isAuthenticated() && !isAccountDeactivated && isPrimaryApplicationApproved && !isIHTSDOPackage(memberReleases.member) && isMembershipUnstarted(memberReleases.member)" 
-                                  (click)="packageUtilService.openExtensionApplication(releasePackage)">
+                                  data-cy="view-releases-apply-extension-btn" (click)="packageUtilService.openExtensionApplication(releasePackage)">
                                   {{'views.releases.warning.apply' | translate |compareText:'Apply for extension'}}
                                   </button>
                         
@@ -357,7 +357,7 @@
                                   </span>
                         
                                   <button class="greenbutton" *ngIf="sessionService.isAuthenticated() && !isAccountDeactivated && isPrimaryApplicationApproved && !isIHTSDOPackage(memberReleases.member) && isMembershipUnstarted(memberReleases.member)" 
-                                  (click)="packageUtilService.openExtensionApplication(releasePackage)">
+                                  data-cy="view-releases-apply-extension-btn" (click)="packageUtilService.openExtensionApplication(releasePackage)">
                                   {{'views.releases.warning.apply' | translate |compareText:'Apply for extension'}}
                                   </button>
                         
@@ -441,7 +441,7 @@
                                   </span>
                         
                                   <button class="greenbutton" *ngIf="sessionService.isAuthenticated() && !isAccountDeactivated && isPrimaryApplicationApproved && !isIHTSDOPackage(memberReleases.member) && isMembershipUnstarted(memberReleases.member)" 
-                                  (click)="packageUtilService.openExtensionApplication(releasePackage)">
+                                  data-cy="view-releases-apply-extension-btn" (click)="packageUtilService.openExtensionApplication(releasePackage)">
                                   {{'views.releases.warning.apply' | translate |compareText:'Apply for extension'}}
                                   </button>
                         

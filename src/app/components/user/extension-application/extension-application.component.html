@@ -26,8 +26,8 @@
           <div class="form-group">
             <label class="font" for="reason">
             <b >{{'views.extensionApplication.form.purpose'|translate|compareText:'Purpose of Use'}}<span class="text-danger">*</span></b></label>
-            <textarea id="reason" class="form-control" formControlName="reason" rows="10" cols="135" style="resize: both;"></textarea>
-            <div *ngIf="extensionApplicationForm.get('reason')?.touched && extensionApplicationForm.get('reason')?.invalid" class="help-block">
+            <textarea id="reason" data-cy="extension-reason-input" class="form-control" formControlName="reason" rows="10" cols="135" style="resize: both;"></textarea>
+            <div *ngIf="extensionApplicationForm.get('reason')?.touched && extensionApplicationForm.get('reason')?.invalid" class="help-block" data-cy="extension-reason-error">
               <small *ngIf="extensionApplicationForm.get('reason')?.hasError('required')">{{'form.requiredField'|translate|compareText:'Required field.'}}</small>
               <small *ngIf="extensionApplicationForm.get('reason')?.hasError('minlength')">{{'views.extensionApplication.form.error'|translate|compareText:'Reason needs to be longer.'}}</small>
             </div>
@@ -46,10 +46,10 @@
           </p>
           <div class="form-group">
             <label >
-              <input type="checkbox" formControlName="snoMedTC" style="vertical-align: middle;    margin: -1px 0px 0px"/>&nbsp;
+              <input type="checkbox" data-cy="extension-tc-checkbox" formControlName="snoMedTC" style="vertical-align: middle;    margin: -1px 0px 0px"/>&nbsp;
               <b style="vertical-align: middle;">{{'register.affiliateRegistration.license.confirm'|translate|compareText:'I agree to the license'}}</b> 
             </label>
-            <div *ngIf="extensionApplicationForm.get('snoMedTC')?.touched && extensionApplicationForm.get('snoMedTC')?.invalid" class="help-block">
+            <div *ngIf="extensionApplicationForm.get('snoMedTC')?.touched && extensionApplicationForm.get('snoMedTC')?.invalid" class="help-block" data-cy="extension-tc-error">
               <small><b>{{'register.affiliateRegistration.license.error' | translate}}</b></small>
             </div>
           </div>
@@ -58,8 +58,8 @@
   
       <!-- Form Buttons -->
       <div class="panel-footer" *ngIf="!readOnly">
-        <button type="button" class="remove-button" (click)="cancelApplication()">{{'global.word.cancel'|translate|compareText:'Cancel'}}</button>
-        <button type="submit" class="add-button">{{'global.word.apply'|translate|compareText:'Apply'}}</button>      
+        <button type="button" class="remove-button" data-cy="extension-cancel-btn" (click)="cancelApplication()">{{'global.word.cancel'|translate|compareText:'Cancel'}}</button>
+        <button type="submit" class="add-button" data-cy="extension-apply-btn">{{'global.word.apply'|translate|compareText:'Apply'}}</button>      
       </div>
     </form>
   </div>

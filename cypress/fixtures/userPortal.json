@@ -1,0 +1,7 @@
+{
+  "extension": {
+    "shortReason": "Too short",
+    "validReason": "Automated Cypress E2E test: requesting extension access for clinical terminology integration."
+  }
+}
+

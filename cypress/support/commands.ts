@@ -20,6 +20,11 @@ declare global {
        * Polls Mailpit API for the latest email sent to the given recipient.
        */
       getLatestEmail(recipientEmail: string, subjectContains?: string): Chainable<MailpitMessage>;
+
+      /**
+       * Registers a new user, activates via Mailpit, and lands logged-in on /#/affiliateRegistration.
+       */
+      registerAndActivateUser(email: string, password: string): Chainable<void>;
     }
   }
 }
@@ -102,4 +107,52 @@ Cypress.Commands.add(
     return findMessage(1);
   }
 );
+
+Cypress.Commands.add('registerAndActivateUser', (email: string, password: string) => {
+  cy.intercept('POST', '**/api/register').as('registerAccount');
+  cy.intercept('GET', '**/api/countries').as('getCountries');
+
+  cy.visit('/#/register');
+  cy.wait('@getCountries');
+  cy.contains('[data-cy="register-confirm-email-label"]', 'E-mail (confirm)').should('be.visible');
+
+  cy.get('[data-cy="register-country-input"]').should('be.visible').click().type('Ind', { delay: 150 });
+  cy.get('body').then(($body) => {
+    if ($body.find('[role="listbox"] [role="option"]').length === 0) {
+      cy.wait(500);
+      cy.get('[data-cy="register-country-input"]').type('{backspace}d', { delay: 150 });
+    }
+  });
+  cy.get('[role="listbox"] [role="option"]', { timeout: 10000 })
+    .contains(/^India$/)
+    .click();
+
+  cy.get('[data-cy="register-firstname-input"]').clear().type('Cypress');
+  cy.get('[data-cy="register-lastname-input"]').clear().type('Affiliate');
+  cy.get('[data-cy="register-email-input"]').clear().type(email);
+  cy.get('[data-cy="register-confirm-email-input"]').clear().type(email);
+  cy.get('[data-cy="register-password-input"]').clear().type(password, { log: false });
+  cy.get('[data-cy="register-confirm-password-input"]').clear().type(password, { log: false });
+  cy.get('[data-cy="register-tos-checkbox"]').check();
+  cy.get('[data-cy="register-submit-btn"]').click();
+
+  cy.wait('@registerAccount').its('response.statusCode').should('be.oneOf', [200, 201]);
+  cy.url().should('include', '/emailVerification');
+
+  cy.getLatestEmail(email).then((msg) => {
+    const body = msg.HTML || msg.Text || '';
+    const match = body.match(/activate\?key=([^"'\s<&]+)/i);
+    const activationKey = match?.[1];
+    expect(activationKey, 'Activation key in email').to.be.a('string').and.not.be.empty;
+
+    cy.intercept('GET', '**/api/activate*').as('activateAccount');
+    cy.window().then((win) => {
+      win.location.hash = `#/activate?key=${activationKey}`;
+    });
+    cy.wait('@activateAccount').its('response.statusCode').should('eq', 200);
+    cy.get('[data-cy="activate-success-alert"]').should('be.visible');
+  });
+
+  cy.url({ timeout: 10000 }).should('include', '/affiliateRegistration');
+});
 

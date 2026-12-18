@@ -14,7 +14,7 @@
 <form style="padding-bottom: 10rem;" [formGroup]="form" (ngSubmit)="onSubmit()">
     <div class="row" *ngIf="!approved">
         <div class="col-sm-12 col-md-12 col-lg-12">
-            <div class="alert alert-warning">
+            <div class="alert alert-warning" data-cy="contact-info-not-approved-alert">
                 <p>
                     <strong>{{ 'views.contactInfo.messages.notApproved.title' | translate | compareText: 'Registration not approved yet' }}</strong>
                 </p>
@@ -24,7 +24,7 @@
     </div>
   <div class="row space" >
   <div class="col-sm-12">
-    <div *ngFor="let alert of alerts; let i = index" class="alert"
+    <div *ngFor="let alert of alerts; let i = index" class="alert" data-cy="contact-info-alert"
          [ngClass]="{'nbgalert-success': alert.type === 'success', 'nbgalert-danger': alert.type === 'danger'}" 
          role="alert">
       {{ alert.msg }}
@@ -682,7 +682,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="thirdEmail"><b>{{ 'views.contactInfo.contact.thirdEmail' | translate | compareText: 'Third Email' }}:</b></label>
-                                    <input class="form-control" type="email" placeholder="{{'views.contactInfo.contact.email.placeholder'| translate}}" formControlName="thirdEmail"
+                                    <input class="form-control" type="email" data-cy="contact-info-third-email-input" placeholder="{{'views.contactInfo.contact.email.placeholder'| translate}}" formControlName="thirdEmail"
                                         [attr.disabled]="readOnly ? true : null" />
                                     <div
                                         *ngIf="form.get('thirdEmail')?.invalid && (form.get('thirdEmail')?.touched || formSubmitted)">
@@ -701,15 +701,15 @@
     </div>
 
     <div style="margin-left: 22px;">
-    <button class="btn btn-link" style="margin-left: 8px;" (click)="cancel()"> {{ 'global.word.cancel' | translate | compareText: 'Cancel' }}</button>
-    <button type="submit" class="edit-button" *ngIf="!readOnly"><span>{{ 'global.word.save' | translate | compareText: 'Save' }}</span>
+    <button class="btn btn-link" data-cy="contact-info-cancel-btn" style="margin-left: 8px;" (click)="cancel()"> {{ 'global.word.cancel' | translate | compareText: 'Cancel' }}</button>
+    <button type="submit" class="edit-button" data-cy="contact-info-save-btn" *ngIf="!readOnly"><span>{{ 'global.word.save' | translate | compareText: 'Save' }}</span>
     </button>
     </div>
 
 
 
     <div *ngIf="formSubmitted">
-        <p class="help-block" *ngIf="form.invalid">
+        <p class="help-block" data-cy="contact-info-form-error" *ngIf="form.invalid">
             {{ 'form.pleaseFix' | translate | compareText: 'Please fix the errors listed above.' }}
         </p>
     </div>

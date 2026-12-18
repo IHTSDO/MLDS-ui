@@ -1,0 +1,18 @@
+{
+  "commercial": {
+    "type": "COMMERCIAL",
+    "subType": "DEVELOPER",
+    "agreementType": "AFFILIATE_NORMAL",
+    "organizationName": "Cypress Health Tech Pvt Ltd",
+    "organizationType": "HEALTHERCARE_APPLICATION_DEVELOPER",
+    "contactPhone": "9876543210",
+    "mobilePhone": "9876543211",
+    "address": "123 Automation Park",
+    "city": "Chennai",
+    "postalCode": "600001",
+    "currentUsage": "Developing SNOMED CT enabled EHR module",
+    "plannedUsage": "Clinical terminology search and coding",
+    "purpose": "Healthcare software integration",
+    "implementationStatus": "DEVELOPMENT"
+  }
+}

@@ -13,7 +13,7 @@
     <span aria-hidden="true">&times;</span>
   </button>
 </div>
-<div modal-body>
+<div modal-body data-cy="start-extension-modal">
   <div *ngFor="let alert of alerts" class="alert" [ngClass]="'alert-' + alert.type">
     {{ alert.msg }}
   </div>

@@ -10,7 +10,8 @@
     "cypress:open": "cypress open",
     "cypress:run": "cypress run",
     "cypress:smoke": "cypress run --spec cypress/e2e/smoke.cy.ts",
-    "cypress:auth": "cypress run --spec \"cypress/e2e/auth/**/*.cy.ts\""
+    "cypress:auth": "cypress run --spec \"cypress/e2e/auth/**/*.cy.ts\"",
+    "cypress:user": "cypress run --spec \"cypress/e2e/user/**/*.cy.ts\""
   },
   "browserslist": [
     "last 2 Chrome versions",

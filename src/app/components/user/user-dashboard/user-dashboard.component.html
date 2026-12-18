@@ -66,7 +66,7 @@
 <div class="row">
 	<div class="col-sm-12">
 		<div class="page-header">
-			<h1><span>{{'global.word.welcome'|translate|compareText:'Welcome'}}</span> {{firstName}} {{lastName}}</h1>
+			<h1 data-cy="dashboard-welcome"><span>{{'global.word.welcome'|translate|compareText:'Welcome'}}</span> {{firstName}} {{lastName}}</h1>
 		</div>
 	</div>
 </div>
@@ -83,7 +83,7 @@
 				<h3 class="panel-title">{{'global.menu.applications'|translate|compareText:'Applications'}}</h3>
 			</div>
 			<div class="table-responsive user-dashboard-item">
-				<table class="table table-hover" aria-label="user-dashboard">
+				<table class="table table-hover" aria-label="user-dashboard" data-cy="dashboard-applications-table">
 					<thead>
 						<tr>
 							<th>{{'global.word.type'|translate|compareText:'Type'}}</th>
@@ -116,11 +116,11 @@
 								</span>
 								<span *ngIf="application.applicationType === 'PRIMARY'">
 									<a *ngIf="isApplicationWaitingForApplicant(application)"
-										class="btn btn-warning btn-sm action-btn" [routerLink]="['/affiliateRegistration']">
+										class="btn btn-warning btn-sm action-btn" data-cy="dashboard-edit-app-btn" [routerLink]="['/affiliateRegistration']">
 										<i class="fa fa-edit"></i> <span>{{'global.word.edit'|translate|compareText:'Edit'}}</span>
 									</a>
 									<a *ngIf="!isApplicationWaitingForApplicant(application)"
-										class="btn btn-primary btn-sm action-btn" (click)="viewApplication(application)">
+										class="btn btn-primary btn-sm action-btn" data-cy="dashboard-view-app-btn" (click)="viewApplication(application)">
 										<i class="fa fa-eye"></i> <span>{{'global.word.view'|translate|compareText:'View'}}</span>
 									</a>
 								</span>
@@ -140,7 +140,7 @@
 
 			<div class="panel-body">
 				<ul class="list-group">
-					<li class="list-group-item"><strong>{{'views.userDashboard.affiliateNo'|translate|compareText:'Affiliate No'}}:</strong> {{affiliate?.affiliateId}}</li>
+					<li class="list-group-item" data-cy="dashboard-affiliate-no"><strong>{{'views.userDashboard.affiliateNo'|translate|compareText:'Affiliate No'}}:</strong> {{affiliate?.affiliateId}}</li>
 					<li class="list-group-item" *ngIf="wasApproved(affiliate?.standingState)">
 						<strong>{{'views.contactInfo.admin.usageType.name'|translate|compareText:'Type'}}:</strong>
 						{{'affiliate.type.'+affiliate?.affiliateDetails?.type|translate}}
@@ -156,7 +156,7 @@
 						{{'affiliate.agreementType.'+affiliate?.affiliateDetails?.agreementType|translate}}
 					</li>
 				</ul>
-				<div *ngIf="affiliate?.standingState">
+				<div *ngIf="affiliate?.standingState" data-cy="dashboard-standing-badge">
 					<span class="alert alert-success btn-block" *ngIf="isSuccessCategory(affiliate?.standingState)">
 						<strong>{{'views.contactInfo.admin.accountStanding'|translate|compareText:'Account Standing'}}:</strong>
 						{{'affiliate.standingState.'+affiliate?.standingState|translate}}</span>
@@ -177,7 +177,7 @@
 		<div class="page-header">
 			<h1>
 				<span>{{'views.userDashboard.myPackages'|translate|compareText:'My Release Packages'}} </span>
-				<a href="#/viewReleases" class="btn btn-link" style="font-size: 14px;">
+				<a href="#/viewReleases" class="btn btn-link" data-cy="dashboard-view-all-releases-link" style="font-size: 14px;">
 					<span>{{'global.word.viewAll'|translate|compareText:'View All'}}</span>
 					<i class="fa fa-angle-double-right"></i>
 				</a>
